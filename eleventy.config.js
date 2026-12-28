@@ -10,6 +10,15 @@ export default function (eleventyConfig) {
   eleventyConfig.ignores.add("src/concepts/**");
   eleventyConfig.addPassthroughCopy({ "src/concepts": "concepts" });
 
+  // The editor's code, at the exact version locked in package-lock.json.
+  eleventyConfig.addPassthroughCopy(
+    {
+      "node_modules/@sveltia/cms/dist/sveltia-cms.js": "admin/cms/sveltia-cms.js",
+      "node_modules/@sveltia/cms/dist/chunks": "admin/cms/chunks",
+    },
+    { filter: (file) => !file.endsWith(".map") }
+  );
+
   // Projects, in the order set in the CMS (lower first), then newest first.
   eleventyConfig.addCollection("projects", (api) =>
     api.getFilteredByGlob("src/projects/*.md").sort((a, b) =>

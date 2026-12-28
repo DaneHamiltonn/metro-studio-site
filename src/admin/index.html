@@ -2,13 +2,18 @@
 <html lang="en-GB">
 <head>
   <meta charset="utf-8">
+  <!-- Only this site's own code may run here, and it may only talk to GitHub (plus one
+       address for the editor's translations). This protects the sign-in token. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; font-src 'self' data: https://cdn.jsdelivr.net; img-src 'self' data: blob: https://*.githubusercontent.com; media-src 'self' data: blob:; connect-src 'self' data: blob: https://api.github.com https://*.githubusercontent.com https://github.com https://www.githubstatus.com https://unpkg.com/@sveltia/cms@5.24.0/locales/; frame-src 'self' blob:; manifest-src 'self' blob:; form-action 'self'; base-uri 'none'">
+  <meta name="referrer" content="no-referrer">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Metro Studio CMS</title>
   <link rel="icon" href="/favicon.svg">
 </head>
 <body>
-  <!-- Sveltia CMS: free and open source. Reads config.yml from this folder. -->
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <!-- Sveltia CMS: free and open source. Reads config.yml from this folder.
+       The version is fixed in package.json and copied from there, not loaded from another site. -->
+  <script src="/admin/cms/sveltia-cms.js"></script>
 </body>
 </html>

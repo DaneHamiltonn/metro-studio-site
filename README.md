@@ -43,6 +43,10 @@ eleventy.config.js            Build settings
 
 The old `/enroute/` and `/mywashingline/` addresses redirect to their new homes under `/apps/`.
 
+## Keeping it safe
+
+The editor's code comes from this site, at the version fixed in `package.json`, so nobody else can change it. To update it: `npm install -D -E @sveltia/cms@<version>`, change the version number in `src/admin/index.html` too, test `/admin`, then publish. Sign in with a fine-grained GitHub token that covers this repository only.
+
 ## GOV.One
 
 The case study is `src/projects/gov-one.md` and the concept is `src/concepts/gov-one/`. It works from this site alone. Its AI and council lookup run in a small free Cloudflare Worker, set in `config.js` there. If that is empty or down, the concept carries on with GOV.UK's own search.
