@@ -62,7 +62,7 @@ When a page is shared on WhatsApp, iMessage, LinkedIn and so on, it shows a pict
 
 ## Google Analytics
 
-The ID is `analytics_id` in `src/_data/site.json`; empty it to switch analytics off everywhere. Visitors are asked first, and nothing loads from Google unless they say yes (`src/assets/js/analytics.js`). The concepts and the CMS don't use it. Don't add Google Tag Manager: it can put any code on the site, and the CMS sign-in shares this address. If you change what is collected, update `src/privacy.njk` too.
+The ID is `analytics_id` in `src/_data/site.json`; empty it to switch analytics off everywhere. It's on unless a visitor opts out (`src/assets/js/analytics.js`). UK law allows that only while Google uses the data just for us, so keep data sharing, Google signals, user-provided data and Google Ads links switched off in the Analytics account. The concepts and the CMS don't use it. Don't add Google Tag Manager: it can put any code on the site, and the CMS sign-in shares this address. If you change what is collected, update `src/privacy.njk` too.
 
 ## Keeping it safe
 

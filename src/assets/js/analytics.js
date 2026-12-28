@@ -1,5 +1,6 @@
-// Google Analytics, only for visitors who say yes. Nothing is loaded from Google and no analytics
-// cookie is set until then. The measurement ID comes from src/_data/site.json.
+// Google Analytics, on unless a visitor opts out. UK law allows this for simple website statistics, as long
+// as people are told, can easily say no, and Google uses the data only for us. So keep data sharing,
+// Google signals and advertising switched off in the Google Analytics account. The measurement ID comes from src/_data/site.json.
 (function () {
   var script = document.currentScript, id = script && script.dataset.id;
   var box = document.getElementById('cookie-choice');
@@ -51,6 +52,6 @@
   });
 
   var choice = read();
-  if (choice === 'yes') start();
-  else if (choice !== 'no') box.hidden = false;
+  if (choice !== 'yes' && choice !== 'no') box.hidden = false; // the notice stays until it's answered
+  if (choice !== 'no') start();
 })();
