@@ -34,6 +34,7 @@ gallery:
   - image: /assets/img/projects/gov-one-urgent.jpg
     caption: The numbers that matter, at the size they deserve.
 featured: false
+show_in_menu: false
 order: 6
 ---
 

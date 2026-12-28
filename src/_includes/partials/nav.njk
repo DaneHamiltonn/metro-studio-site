@@ -11,7 +11,7 @@
             <div class="menu-inner">
               <a class="menu-lead" href="/projects/"><b>All projects</b><span>Brand, web and e-commerce work for businesses across the North East and beyond.</span></a>
               <ul class="menu-list">
-                {%- for p in collections.projects | head(7) %}
+                {%- for p in collections.projects | inMenu | head(7) %}
                 <li><a href="{{ p.url }}"><b>{{ p.data.title }}</b><span>{{ p.data | years }}{% if p.data.sector %} · {{ p.data.sector }}{% endif %}</span></a></li>
                 {%- endfor %}
               </ul>

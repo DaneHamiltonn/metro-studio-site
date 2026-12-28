@@ -14,7 +14,9 @@ Live at **https://metro-studio.co.uk**. Built with [Eleventy](https://www.11ty.d
 4. About a minute later the website updates itself. You can follow progress on the repository's **Actions** tab.
 
 Tips:
-- **Order** controls the running order (1 first). The first three appear on the home page, and the first six in the Projects menu.
+- **Order** controls the running order (1 first). The first three appear on the home page, and the first seven with **Show in top menu** switched on appear in the Projects menu.
+- **Show in top menu** switched off keeps a project on the Projects page, but out of the top menu and the footer.
+- **Main image is a:** choose *Brand artwork* for logos and guidelines, so they aren't shown in a browser window.
 - **Services** ticks decide which service pages a project appears on.
 - **Status: Concept** marks work that didn't launch. The "Visit the website" button is hidden for concept projects.
 - Uploaded photos are resized and converted to WebP automatically.

@@ -34,6 +34,7 @@ gallery:
   - image: /assets/img/projects/newcastle-footer.jpg
     caption: The Castle Keep, far too big for the page.
 featured: false
+show_in_menu: false
 order: 7
 ---
 

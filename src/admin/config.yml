@@ -76,7 +76,14 @@ collections:
         required: false
         hint: "Projects appear on the matching service pages."
         options: [Brand design, Graphic design, Web design, App development, Analytics, E-commerce, Content, Marketing, Brand management, Video]
-      - { name: cover, label: Desktop screenshot, widget: image, required: false, hint: "Landscape, ideally 1440×900. Shown in the browser frame." }
+      - { name: cover, label: Main image, widget: image, required: false, hint: "Landscape, ideally 1440×900." }
+      - name: cover_type
+        label: Main image is a
+        widget: select
+        options: [Website screenshot, Brand artwork]
+        default: Website screenshot
+        required: false
+        hint: "Website screenshots sit in a browser window. Brand artwork is shown on its own."
       - { name: mobile, label: Mobile screenshot, widget: image, required: false, hint: "Portrait, ideally 390×844." }
       - { name: accent, label: Card colour, widget: color, default: "#1c1c1e", hint: "Background colour for this project's card and showcase." }
       - { name: accent_text, label: Text colour on card, widget: color, default: "#ffffff" }
@@ -93,5 +100,6 @@ collections:
           - { name: image, label: Image, widget: image }
           - { name: caption, label: Caption, widget: string, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
+      - { name: show_in_menu, label: Show in top menu, widget: boolean, default: true, required: false, hint: "Off keeps the project on the Projects page but out of the menu at the top and the links at the bottom of every page." }
       - { name: order, label: Order, widget: number, value_type: int, default: 10, hint: "1 shows first." }
       - { name: body, label: Case study, widget: markdown, hint: "Use headings like 'The brief', 'What we did', 'Ongoing'." }

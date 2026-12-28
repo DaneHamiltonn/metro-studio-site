@@ -42,7 +42,7 @@ export default function (eleventyConfig) {
   // Projects use their CMS fields; other pages use src/_data/shareCards.json, or the M.
   const slug = (url) => url.replace(/^\/|\/$|\.html$/g, "").replace(/\//g, "-") || "home";
   const projectTitle = (p) => `${p.title}, a ${p.status === "Concept" ? "concept" : "project"} from ${site.name}`;
-  const projectAlt = (p) => `The ${p.title} ${p.status === "Concept" ? "concept" : "website"} on a computer${p.mobile ? " and a phone" : ""}`;
+  const projectAlt = (p) => p.cover_type === "Brand artwork" ? `Brand design for ${p.title}` : `The ${p.title} ${p.status === "Concept" ? "concept" : "website"} on a computer${p.mobile ? " and a phone" : ""}`;
   eleventyConfig.addAsyncShortcode("share", async ({ url, title, description, project, card, projects }) => {
     if (project) {
       const image = await shareImage(OUTPUT, slug(url), { project });
@@ -98,6 +98,8 @@ export default function (eleventyConfig) {
     return `${d.year_start}`;
   });
   eleventyConfig.addFilter("head", (arr, n) => (arr || []).slice(0, n));
+  // "Show in top menu" in the CMS. Projects saved before the switch existed count as on.
+  eleventyConfig.addFilter("inMenu", (projects) => (projects || []).filter((p) => p.data.show_in_menu !== false));
   eleventyConfig.addFilter("withService", (projects, name) =>
     (projects || []).filter((p) => (p.data.services || []).includes(name))
   );

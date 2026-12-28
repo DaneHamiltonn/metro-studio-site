@@ -44,8 +44,8 @@ async function framed(w, h, r, fill, inner) {
   return sharp(shadow).composite([{ input: body }, ...inner.map((i) => ({ ...i, left: i.left + PAD, top: i.top + PAD }))]).png(FAST).toBuffer();
 }
 
-async function browser(url, w, left, top) {
-  const bar = Math.round(w * 0.036), h = Math.round((w * 10) / 16), r = Math.round(w * 0.016);
+async function browser({ cover: url, cover_type }, w, left, top) {
+  const bar = cover_type === "Brand artwork" ? 0 : Math.round(w * 0.036), h = Math.round((w * 10) / 16), r = Math.round(w * 0.016);
   const shot = await sharp(local(url)).rotate().resize(w, h, { fit: "cover", position: "top" }).png(FAST).toBuffer();
   const mask = svg(w, h + bar, `<rect width="${w}" height="${h + bar}" rx="${r}"/>`);
   const dots = [0, 1, 2].map((i) => `<circle cx="${bar * (0.65 + i * 0.5)}" cy="${bar / 2}" r="${bar * 0.16}" fill="#d0d0d5"/>`).join("");
@@ -66,20 +66,20 @@ const markCard = async () => canvas("#000000").composite([{ input: await mark(56
 async function compose({ project, projects = [], brand, phones, icons, bg }) {
   const shown = projects.filter((p) => p.cover);
   if (project?.cover) {
-    const layers = [await browser(project.cover, project.mobile ? 920 : 980, project.mobile ? 90 : 110, 62)];
+    const layers = [await browser(project, project.mobile ? 920 : 980, project.mobile ? 90 : 110, 62)];
     if (project.mobile) layers.push(await phone(project.mobile, 226, 890, 168));
     return canvas(colour(project.accent, "#1c1c1e")).composite(layers);
   }
   if (brand && shown.length) {
     const m = await mark(390);
     const { height } = await sharp(m).metadata();
-    return canvas("#000000").composite([{ input: m, left: 84, top: Math.round((H - height) / 2) }, await browser(shown[0].cover, 900, 570, 92)]);
+    return canvas("#000000").composite([{ input: m, left: 84, top: Math.round((H - height) / 2) }, await browser(shown[0], 900, 570, 92)]);
   }
   if (shown.length > 1) {
     const [a, b, c] = shown;
-    const layers = [await browser(b.cover, 640, -60, 150)];
-    if (c) layers.push(await browser(c.cover, 640, 620, 150));
-    layers.push(await browser(a.cover, 760, c ? 220 : 380, 76));
+    const layers = [await browser(b, 640, -60, 150)];
+    if (c) layers.push(await browser(c, 640, 620, 150));
+    layers.push(await browser(a, 760, c ? 220 : 380, 76));
     return canvas("#1c1c1e").composite(layers);
   }
   if (shown.length) return compose({ project: shown[0] });
@@ -110,7 +110,7 @@ function draw(card) {
   const shown = card.project ? [card.project] : (card.projects || []);
   const files = [...shown.flatMap((p) => [p.cover, p.mobile]), ...(card.phones || []), ...(card.icons || [])].filter(Boolean);
   const stamp = (f) => { try { return fs.statSync(local(f)).mtimeMs; } catch { return 0; } };
-  const looks = shown.map((p) => [p.cover, p.mobile, p.accent]);
+  const looks = shown.map((p) => [p.cover, p.cover_type, p.mobile, p.accent]);
   const key = JSON.stringify([!!card.project, !!card.brand, looks, card.phones, card.icons, card.bg, files.map(stamp)]);
   if (!drawn.has(key)) drawn.set(key, compose(card).then(jpeg));
   return drawn.get(key);

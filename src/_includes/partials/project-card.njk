@@ -2,8 +2,8 @@
 <a class="project-card reveal" href="{{ p.url }}" style="--pc: {{ p.data.accent or '#1c1c1e' }}; --pc-ink: {{ p.data.accent_text or '#ffffff' }};">
   <div class="pc-media">
     <div class="browser">
-      <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i>{% if p.data.url %}<span>{{ p.data.url | hostname }}</span>{% endif %}</div>
-      {% if p.data.cover %}<img src="{{ p.data.cover }}" alt="{{ p.data.title }} website" width="1440" height="900" loading="lazy">{% endif %}
+      {% if p.data.cover_type != "Brand artwork" %}<div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i>{% if p.data.url %}<span>{{ p.data.url | hostname }}</span>{% endif %}</div>{% endif %}
+      {% if p.data.cover %}<img src="{{ p.data.cover }}" alt="{{ p.data.title }} {{ "brand design" if p.data.cover_type == "Brand artwork" else "website" }}" width="1440" height="900" loading="lazy">{% endif %}
     </div>
   </div>
   <div class="pc-copy">

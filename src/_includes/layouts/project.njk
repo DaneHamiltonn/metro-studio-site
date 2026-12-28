@@ -28,8 +28,8 @@ layout: layouts/base.njk
       <div class="stage">
         {% if cover %}
         <div class="browser large">
-          <div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i>{% if url %}<span>{{ url | hostname }}</span>{% endif %}</div>
-          <img src="{{ cover }}" alt="{{ title }} website on desktop" width="1440" height="900">
+          {% if cover_type != "Brand artwork" %}<div class="browser-bar" aria-hidden="true"><i></i><i></i><i></i>{% if url %}<span>{{ url | hostname }}</span>{% endif %}</div>{% endif %}
+          <img src="{{ cover }}" alt="{{ title }} {{ "brand design" if cover_type == "Brand artwork" else "website on desktop" }}" width="1440" height="900">
         </div>
         {% endif %}
         {% if mobile %}
