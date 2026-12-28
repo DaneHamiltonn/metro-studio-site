@@ -43,6 +43,16 @@ eleventy.config.js            Build settings
 
 The old `/enroute/` and `/mywashingline/` addresses redirect to their new homes under `/apps/`.
 
+## Link previews and the bookmark icon
+
+When a page is shared on WhatsApp, iMessage, LinkedIn and so on, it shows a picture, a title and a description.
+
+- **Projects** do this by themselves. The picture is made from the desktop and mobile screenshots on the card colour, the title is "*Project name*, a project from Metro Studio" (or "a concept" if the status is Concept), and the description is the Summary. Change them in the CMS and the preview changes too.
+- **Other pages** use their own title and description. Their pictures are set in `src/_data/shareCards.json`; a page that isn't listed gets the M.
+- The pictures are drawn by `tools/share-images.mjs` during each build, into `/share/`.
+- Chat apps remember a preview for a while, and messages already sent won't change.
+- `src/apple-touch-icon.png` is the icon iPhones use for Favourites and the Home Screen.
+
 ## Keeping it safe
 
 The editor's code comes from this site, at the version fixed in `package.json`, so nobody else can change it. To update it: `npm install -D -E @sveltia/cms@<version>`, change the version number in `src/admin/index.html` too, test `/admin`, then publish. Sign in with a fine-grained GitHub token that covers this repository only.
@@ -68,7 +78,7 @@ cd path/to/metro-studio-site && npm install
 cd path/to/metro-studio-site && npm start
 ```
 
-Then open http://localhost:4173. The page reloads as you edit. `npm run build` writes the finished site to `_site.nosync/`. The `.nosync` names, here and on `node_modules.nosync`, stop iCloud from offloading those folders, which otherwise freezes the build.
+Then open http://localhost:4173. The page reloads as you edit. `npm run build` writes the finished site to `_site.nosync/`. The `.nosync` names, here and on `node_modules.nosync`, stop iCloud from offloading those folders, which otherwise freezes the build. `npm install` can swap the `node_modules` link for a real folder. If it does, delete `node_modules.nosync`, rename `node_modules` to `node_modules.nosync`, then run `ln -s node_modules.nosync node_modules`.
 
 ## Hosting and domain
 

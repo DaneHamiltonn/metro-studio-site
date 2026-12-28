@@ -5,8 +5,8 @@ pagination:
   alias: r
 permalink: "{{ r.from }}"
 redirects:
-  - { from: "/enroute/", to: "/apps/enroute/" }
-  - { from: "/mywashingline/", to: "/apps/mywashingline/" }
+  - { from: "/enroute/", to: "/apps/enroute/", title: "Enroute — Know your train", description: "Enroute is a premium rail companion for iPhone. Live Activities, honest platform information, friends sharing and a permanent record of every journey." }
+  - { from: "/mywashingline/", to: "/apps/mywashingline/", title: "MyWashingLine — Can you get the washing dry today?", description: "MyWashingLine turns local weather forecasts into drying windows for your laundry. For iPhone and iPad." }
 eleventyExcludeFromCollections: true
 ---
-<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{{ r.to }}"><meta http-equiv="refresh" content="0; url={{ r.to }}"></head><body><a href="{{ r.to }}">This page has moved.</a></body></html>
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{{ site.url }}{{ r.to }}">{% share { url: r.to, title: r.title, description: r.description, card: shareCards[r.to] } %}<meta http-equiv="refresh" content="0; url={{ r.to }}"></head><body><a href="{{ r.to }}">This page has moved.</a></body></html>

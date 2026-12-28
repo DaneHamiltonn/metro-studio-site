@@ -1,9 +1,17 @@
 // Metro Studio — Eleventy configuration.
 // Pages live in src/, projects (edited in the CMS at /admin) live in src/projects/.
+import fs from "node:fs";
+import path from "node:path";
+import { shareImage, shareTags } from "./tools/share-images.mjs";
+
+const site = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
+const OUTPUT = "_site.nosync";
+
 export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/assets": "assets" });
   eleventyConfig.addPassthroughCopy({ "src/admin": "admin" });
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
+  eleventyConfig.addPassthroughCopy({ "src/apple-touch-icon.png": "apple-touch-icon.png" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
 
   // Interactive concepts are finished pages with their own code: copy, don't build.
@@ -27,6 +35,44 @@ export default function (eleventyConfig) {
     )
   );
 
+  // What WhatsApp, iMessage and social apps show when a page is shared: title, description, picture.
+  // Projects use their CMS fields; other pages use src/_data/shareCards.json, or the M.
+  const slug = (url) => url.replace(/^\/|\/$|\.html$/g, "").replace(/\//g, "-") || "home";
+  const projectTitle = (p) => `${p.title}, a ${p.status === "Concept" ? "concept" : "project"} from ${site.name}`;
+  const projectAlt = (p) => `The ${p.title} ${p.status === "Concept" ? "concept" : "website"} on a computer${p.mobile ? " and a phone" : ""}`;
+  eleventyConfig.addAsyncShortcode("share", async ({ url, title, description, project, card, projects }) => {
+    if (project) {
+      const image = await shareImage(OUTPUT, slug(url), { project });
+      return shareTags(site, { title: projectTitle(project), description: project.summary, url, image, alt: projectAlt(project) });
+    }
+    const used = (projects || []).slice(0, 3).map((p) => p.data);
+    const image = await shareImage(OUTPUT, slug(url), { ...card, projects: used });
+    const alt = card?.alt || (used.length ? `Work by ${site.name}` : `The ${site.name} M`);
+    return shareTags(site, { title, description, url, image, alt });
+  });
+
+  // The concepts are copied as they are, so their previews are added to the finished copies.
+  let conceptProjects = [];
+  eleventyConfig.addCollection("conceptProjects", (api) =>
+    (conceptProjects = api.getFilteredByGlob("src/projects/*.md").map((p) => p.data).filter((d) => d.demo?.startsWith("/concepts/")))
+  );
+  eleventyConfig.on("eleventy.after", async () => {
+    for (const p of conceptProjects) {
+      const dir = path.join(OUTPUT, p.demo);
+      if (!fs.existsSync(dir)) continue; // `npm start` serves them straight from src/
+      const image = await shareImage(OUTPUT, slug(p.demo), { project: p });
+      for (const file of fs.readdirSync(dir, { recursive: true }).filter((f) => f.endsWith(".html"))) {
+        const full = path.join(dir, file), html = fs.readFileSync(full, "utf8");
+        if (html.includes('property="og:image"')) continue;
+        const plain = (s) => s?.replace(/&amp;/g, "&").replace(/&quot;/g, '"').replace(/&#39;/g, "'").trim();
+        const title = plain(html.match(/<title>([^<]*)<\/title>/)?.[1]) || projectTitle(p);
+        const description = plain(html.match(/<meta name="description" content="([^"]*)"/)?.[1]) || p.demo_note || p.summary;
+        const url = path.posix.join(p.demo, file.split(path.sep).join("/")).replace(/index\.html$/, "");
+        fs.writeFileSync(full, html.replace("</head>", () => `${shareTags(site, { title, description, url, image, alt: projectAlt(p) })}\n</head>`));
+      }
+    }
+  });
+
   // "2018 – Present", "2020"
   eleventyConfig.addFilter("years", (d) => {
     if (!d?.year_start) return "";
@@ -45,7 +91,7 @@ export default function (eleventyConfig) {
   eleventyConfig.addShortcode("year", () => String(new Date().getFullYear()));
 
   return {
-    dir: { input: "src", includes: "_includes", data: "_data", output: "_site.nosync" },
+    dir: { input: "src", includes: "_includes", data: "_data", output: OUTPUT },
     templateFormats: ["njk", "md", "html"],
     markdownTemplateEngine: "njk",
     htmlTemplateEngine: "njk",

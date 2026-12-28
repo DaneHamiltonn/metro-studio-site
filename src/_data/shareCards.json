@@ -1,0 +1,9 @@
+{
+  "/": { "brand": true, "useProjects": true, "alt": "The Metro Studio M beside one of our projects" },
+  "/projects/": { "useProjects": true, "alt": "Websites designed by Metro Studio" },
+  "/services/": { "useProjects": true, "alt": "Websites designed by Metro Studio" },
+  "/apps/": { "icons": ["/assets/img/enroute/icon.png", "/assets/img/mywashingline/icon.png"], "bg": "#1c1c1e", "alt": "The Enroute and MyWashingLine app icons" },
+  "/services/app-development/": { "icons": ["/assets/img/enroute/icon.png", "/assets/img/mywashingline/icon.png"], "bg": "#1c1c1e", "alt": "The Enroute and MyWashingLine app icons" },
+  "/apps/enroute/": { "phones": ["/assets/img/enroute/departure-board.png", "/assets/img/enroute/home-light.png", "/assets/img/enroute/passport.png"], "bg": "#0f5e5b", "alt": "Three screens from the Enroute app" },
+  "/apps/mywashingline/": { "icons": ["/assets/img/mywashingline/icon.png"], "bg": "#9ed8ff", "alt": "The MyWashingLine app icon" }
+}

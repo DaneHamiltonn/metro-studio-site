@@ -6,19 +6,24 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{% if title and not homepage %}{{ title }} — Metro Studio{% else %}Metro Studio — Design studio, Newcastle{% endif %}</title>
-<meta name="description" content="{{ description or 'Metro Studio is an independent design studio in Newcastle. Brand design, graphic design, web design, app development and analytics.' }}">
+{%- if title and not homepage %}{% set fullTitle = title + " — Metro Studio" %}{% else %}{% set fullTitle = "Metro Studio — Design studio, Newcastle" %}{% endif %}
+{%- set about = description or summary or "Metro Studio is an independent design studio in Newcastle. Brand design, graphic design, web design, app development and analytics." %}
+{%- set isProject = layout == "layouts/project.njk" %}
+{%- set card = shareCards[page.url] %}
+{%- set cardProjects = [] %}
+{%- if card %}{% if card.useProjects %}{% set cardProjects = collections.projects %}{% endif %}
+{%- elif layout == "layouts/service.njk" %}{% set cardProjects = collections.projects | withService(title) %}{% endif %}
+{%- if isProject %}{% set project = { title: title, summary: summary, status: status, cover: cover, mobile: mobile, accent: accent } %}{% endif %}
+<title>{{ fullTitle }}</title>
+<meta name="description" content="{{ about }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="Metro Studio">
-<meta property="og:title" content="{{ title or 'Metro Studio' }}">
-<meta property="og:description" content="{{ description or 'Brands for businesses. Apps for everyone.' }}">
-<meta property="og:url" content="{{ site.url }}{{ page.url }}">
-{% if ogImage %}<meta property="og:image" content="{{ site.url }}{{ ogImage }}">{% endif %}
+{% share { url: page.url, title: fullTitle, description: about, project: project, card: card, projects: cardProjects } %}
 {% if noindex %}<meta name="robots" content="noindex">{% endif %}
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{{ favicon or '/favicon.svg' }}">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+{% if homepage %}<meta name="apple-mobile-web-app-title" content="Metro Studio">{% endif %}
 <link rel="stylesheet" href="/assets/css/site.css">
 </head>
 <body{% if bodyClass %} class="{{ bodyClass }}"{% endif %}>
