@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GOV.One Concept by Metro Studio</title>
+<meta name="description" content="A design concept by Metro Studio exploring how finding UK government services could feel. Not a government website.">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://www.gov.uk https://gov-one-api.metro-studio.workers.dev; form-action 'self'; base-uri 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="mark.svg">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#services">Skip to services</a>
+<canvas id="room" aria-hidden="true"></canvas>
+
+<header class="bar" id="bar">
+  <a class="home" href="./" aria-label="GOV.One Concept"><svg class="mark" viewBox="0 -1 46 36" aria-hidden="true"><circle cx="5" cy="13" r="5"/><circle cx="23" cy="5" r="5"/><circle cx="41" cy="13" r="5"/><rect y="28" width="46" height="6" rx="3"/></svg><span class="word" aria-hidden="true">GOV<i></i>One<span>Concept</span></span></a>
+  <p class="concept">A design concept by <a href="/projects/gov-one/">Metro Studio</a>. Not a government website.</p>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#urgent">Urgent help</a><a href="https://www.gov.uk/">The real GOV.UK</a></nav>
+</header>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <h1 class="sr">GOV.One Concept, a design concept for finding UK government services</h1>
+    <div class="touch" id="touch" aria-hidden="true"></div>
+    <div class="ask">
+      <form class="say" id="say">
+        <label class="sr" for="q">What do you need? Ask a question or name a service</label>
+        <textarea id="q" name="q" rows="1" maxlength="500" autocomplete="off" spellcheck="false" enterkeyhint="go" placeholder="What do you need?" aria-describedby="found"></textarea>
+        <button type="submit" id="go" aria-label="Get an answer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500 19.500 12 13 18.500"/></svg></button>
+      </form>
+      <p class="sr" id="found" role="status"></p>
+      <p class="now" id="now" role="alert" hidden></p>
+      <div class="ways" id="popular">
+        <h2>Popular on GOV.UK</h2>
+        <ul><li><a href="https://www.gov.uk/log-in-file-self-assessment-tax-return" data-form="coin"><span>Send your tax return</span> <small>Self Assessment</small></a></li><li><a href="https://www.gov.uk/sign-in-universal-credit" data-form="umbrella"><span>Check your next payment</span> <small>Universal Credit</small></a></li><li><a href="https://www.gov.uk/personal-tax-account" data-form="coin"><span>Check your tax code</span> <small>Personal tax account</small></a></li><li><a href="https://www.gov.uk/evisa" data-form="passport"><span>Prove your immigration status</span> <small>eVisa</small></a></li><li><a href="https://www.gov.uk/sign-in-childcare-account" data-form="duck"><span>Keep your childcare support</span> <small>Childcare account</small></a></li><li><a href="https://www.gov.uk/log-in-register-hmrc-online-services" data-form="briefcase"><span>Manage your taxes</span> <small>HMRC account</small></a></li></ul>
+      </div>
+      <div class="ways" id="matches" hidden>
+        <h2>Go straight there</h2>
+        <ul></ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" id="services" aria-labelledby="h-services">
+    <h2 id="h-services">Services and information</h2>
+    <ul>
+        <li class="service" data-form="umbrella">
+          <h3><a href="https://www.gov.uk/browse/benefits">Benefits</a></h3>
+          <p>Includes eligibility, appeals, tax credits and Universal Credit</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-benefits"><span>8 topics</span><span class="sr"> in Benefits</span></button>
+          <div class="topics" id="s-benefits" hidden><ul><li><a href="https://www.gov.uk/browse/benefits/manage-your-benefit">Manage an existing benefit, payment or claim</a></li><li><a href="https://www.gov.uk/browse/benefits/looking-for-work">Benefits and financial support if you're looking for work</a></li><li><a href="https://www.gov.uk/browse/benefits/unable-to-work">Benefits and financial support if you're temporarily unable to work</a></li><li><a href="https://www.gov.uk/browse/benefits/families">Benefits and financial support for families</a></li><li><a href="https://www.gov.uk/browse/benefits/disability">Benefits and financial support if you're disabled or have a health condition</a></li><li><a href="https://www.gov.uk/browse/benefits/help-for-carers">Benefits and financial support if you're caring for someone</a></li><li><a href="https://www.gov.uk/browse/benefits/low-income">Benefits and financial support if you're on a low income</a></li><li><a href="https://www.gov.uk/browse/benefits/bereavement">Benefits and financial support when someone dies</a></li></ul></div>
+        </li>
+        <li class="service" data-form="rings">
+          <h3><a href="https://www.gov.uk/browse/births-deaths-marriages">Births, deaths, marriages and care</a></h3>
+          <p>Parenting, civil partnerships, divorce and Lasting Power of Attorney</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-births-deaths-marriages"><span>6 topics</span><span class="sr"> in Births, deaths, marriages and care</span></button>
+          <div class="topics" id="s-births-deaths-marriages" hidden><ul><li><a href="https://www.gov.uk/browse/births-deaths-marriages/register-offices">Certificates, register offices, changes of name or gender</a></li><li><a href="https://www.gov.uk/browse/births-deaths-marriages/child-benefit">Child Benefit</a></li><li><a href="https://www.gov.uk/browse/births-deaths-marriages/death">Death and bereavement</a></li><li><a href="https://www.gov.uk/browse/births-deaths-marriages/child-adoption">Having a child, parenting and adoption</a></li><li><a href="https://www.gov.uk/browse/births-deaths-marriages/lasting-power-attorney">Lasting power of attorney, being in care and managing finances</a></li><li><a href="https://www.gov.uk/browse/births-deaths-marriages/marriage-divorce">Marriage, civil partnership and divorce</a></li></ul></div>
+        </li>
+        <li class="service" data-form="briefcase">
+          <h3><a href="https://www.gov.uk/browse/business">Business and self-employed</a></h3>
+          <p>Tools and guidance for businesses</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-business"><span>23 topics</span><span class="sr"> in Business and self-employed</span></button>
+          <div class="topics" id="s-business" hidden><ul><li><a href="https://www.gov.uk/browse/business/start-your-business">Start your business</a></li><li><a href="https://www.gov.uk/browse/business/business-tax-returns">Business tax and returns</a></li><li><a href="https://www.gov.uk/browse/business/employ-people">Employ people</a></li><li><a href="https://www.gov.uk/browse/business/keep-your-business-running">Keep your business running</a></li><li><a href="https://www.gov.uk/browse/business/grow-your-business">Grow your business</a></li><li><a href="https://www.gov.uk/browse/business/buying-selling-outside-great-britain">Buying and selling outside of Great Britain</a></li><li><a href="https://www.gov.uk/browse/business/business-innovation-protection-cyber-security">Business innovation, protection and cyber security</a></li><li><a href="https://www.gov.uk/browse/business/business-debt-continuity-options">Business debt and continuity options</a></li><li><a href="https://www.gov.uk/browse/business/business-waste">Business waste</a></li><li><a href="https://www.gov.uk/browse/business/sell-transfer-your-business">Sell or transfer your business</a></li><li><a href="https://www.gov.uk/browse/business/construction-property-management">Construction and property management</a></li><li><a href="https://www.gov.uk/browse/business/food-hospitality-retail">Food, hospitality and retail</a></li><li><a href="https://www.gov.uk/browse/business/commercial-transport-logistics">Commercial transport and logistics</a></li><li><a href="https://www.gov.uk/browse/business/manufacturing-industry">Manufacturing and industry</a></li><li><a href="https://www.gov.uk/browse/business/energy-utility-suppliers">Energy and utility suppliers</a></li><li><a href="https://www.gov.uk/browse/business/professional-financial-services">Professional and financial services</a></li><li><a href="https://www.gov.uk/browse/business/healthcare-life-sciences-social-care">Healthcare, life sciences and social care</a></li><li><a href="https://www.gov.uk/browse/business/farming-forestry-fishing">Farming, forestry and fishing businesses</a></li><li><a href="https://www.gov.uk/browse/business/media-creative-entertainment">Media, creative and entertainment</a></li><li><a href="https://www.gov.uk/browse/business/childcare-education-providers">Childcare and education providers</a></li><li><a href="https://www.gov.uk/browse/business/space-aerospace">Space and aerospace</a></li><li><a href="https://www.gov.uk/browse/business/mining-quarrying-extraction">Mining, quarrying and extraction</a></li><li><a href="https://www.gov.uk/browse/business/running-charity">Running a charity or non-profit</a></li></ul></div>
+        </li>
+        <li class="service" data-form="duck">
+          <h3><a href="https://www.gov.uk/browse/childcare-parenting">Childcare and parenting</a></h3>
+          <p>Includes giving birth, fostering, adopting, benefits for children, childcare and schools</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-childcare-parenting"><span>6 topics</span><span class="sr"> in Childcare and parenting</span></button>
+          <div class="topics" id="s-childcare-parenting" hidden><ul><li><a href="https://www.gov.uk/browse/childcare-parenting/pregnancy-birth">Pregnancy and birth</a></li><li><a href="https://www.gov.uk/browse/childcare-parenting/fostering-adoption-surrogacy">Fostering, adoption and surrogacy</a></li><li><a href="https://www.gov.uk/browse/childcare-parenting/financial-help-children">Financial help if you have children</a></li><li><a href="https://www.gov.uk/browse/childcare-parenting/childcare">Childcare</a></li><li><a href="https://www.gov.uk/browse/childcare-parenting/schools-education">Schools and education</a></li><li><a href="https://www.gov.uk/browse/childcare-parenting/divorce-separation-legal">Divorce, separation and legal issues</a></li></ul></div>
+        </li>
+        <li class="service" data-form="teacup">
+          <h3><a href="https://www.gov.uk/browse/citizenship">Citizenship and living in the UK</a></h3>
+          <p>Voting, community participation, life in the UK, international projects</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-citizenship"><span>4 topics</span><span class="sr"> in Citizenship and living in the UK</span></button>
+          <div class="topics" id="s-citizenship" hidden><ul><li><a href="https://www.gov.uk/browse/citizenship/citizenship">British citizenship</a></li><li><a href="https://www.gov.uk/browse/citizenship/charities-honours">Charities, volunteering and honours</a></li><li><a href="https://www.gov.uk/browse/citizenship/government">Living in the UK, government and democracy</a></li><li><a href="https://www.gov.uk/browse/citizenship/voting">Voting</a></li></ul></div>
+        </li>
+        <li class="service" data-form="scales">
+          <h3><a href="https://www.gov.uk/browse/justice">Crime, justice and the law</a></h3>
+          <p>Legal processes, courts and the police</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-justice"><span>7 topics</span><span class="sr"> in Crime, justice and the law</span></button>
+          <div class="topics" id="s-justice" hidden><ul><li><a href="https://www.gov.uk/browse/justice/your-rights-legal-support">Your rights and legal support</a></li><li><a href="https://www.gov.uk/browse/justice/courts-sentencing-tribunals">Courts, tribunals and appeals</a></li><li><a href="https://www.gov.uk/browse/justice/reporting-crimes">Reporting crimes</a></li><li><a href="https://www.gov.uk/browse/justice/compensation-victim-support">Compensation and victim support</a></li><li><a href="https://www.gov.uk/browse/justice/penalties-sentences-police">Penalties, sentences and police</a></li><li><a href="https://www.gov.uk/browse/justice/prisons-probation">Prisons and probation</a></li><li><a href="https://www.gov.uk/browse/justice/young-people">Young people and the law</a></li></ul></div>
+        </li>
+        <li class="service" data-form="equals">
+          <h3><a href="https://www.gov.uk/browse/disabilities">Disabled people</a></h3>
+          <p>Includes carers, your rights, benefits and the Equality Act</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-disabilities"><span>5 topics</span><span class="sr"> in Disabled people</span></button>
+          <div class="topics" id="s-disabilities" hidden><ul><li><a href="https://www.gov.uk/browse/disabilities/benefits">Benefits and financial help</a></li><li><a href="https://www.gov.uk/browse/disabilities/carers">Caring for someone</a></li><li><a href="https://www.gov.uk/browse/disabilities/equipment">Disability equipment and transport</a></li><li><a href="https://www.gov.uk/browse/disabilities/rights">Disability rights and the Equality Act 2010</a></li><li><a href="https://www.gov.uk/browse/disabilities/work">Work and disabled people</a></li></ul></div>
+        </li>
+        <li class="service" data-form="car">
+          <h3><a href="https://www.gov.uk/browse/driving">Driving and transport</a></h3>
+          <p>Includes vehicle tax, MOT and driving licences</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-driving"><span>17 topics</span><span class="sr"> in Driving and transport</span></button>
+          <div class="topics" id="s-driving" hidden><ul><li><a href="https://www.gov.uk/browse/driving/clean-air-zones-emissions-electric-vehicles">Clean air zones, emissions and electric vehicles</a></li><li><a href="https://www.gov.uk/browse/driving/driving-licences">Driving licences</a></li><li><a href="https://www.gov.uk/browse/driving/vehicle-tax-mot-insurance">Vehicle tax, MOT and insurance</a></li><li><a href="https://www.gov.uk/browse/driving/learning-to-drive">Driving tests and learning to drive or ride</a></li><li><a href="https://www.gov.uk/browse/driving/number-plate">Number plates, vehicle registration and log books</a></li><li><a href="https://www.gov.uk/browse/driving/buy-sell-scrap-vehicle">Buy, sell or scrap a vehicle</a></li><li><a href="https://www.gov.uk/browse/driving/highway-code-road-safety">The Highway Code, road safety and vehicle rules</a></li><li><a href="https://www.gov.uk/browse/driving/disability-health-condition">Driving with medical conditions, Blue Badges and transport for disabled people</a></li><li><a href="https://www.gov.uk/browse/driving/vehicle-and-driver-information">Vehicle and driver data and information</a></li><li><a href="https://www.gov.uk/browse/driving/penalty-points-fines-bans">Penalty points, fines and driving bans</a></li><li><a href="https://www.gov.uk/browse/driving/driving-uk-and-abroad">Driving in the UK and abroad</a></li><li><a href="https://www.gov.uk/browse/driving/drivers-lorries-buses">HGV, bus and coach drivers</a></li><li><a href="https://www.gov.uk/browse/driving/businesses">Transport and driving businesses</a></li><li><a href="https://www.gov.uk/browse/driving/teaching-people-to-drive">Teaching people to drive</a></li><li><a href="https://www.gov.uk/browse/driving/driving-enforcing-the-law">Reporting vehicle and driving offences</a></li><li><a href="https://www.gov.uk/browse/driving/parking-public-transport-environment">Parking and public transport</a></li><li><a href="https://www.gov.uk/browse/driving/manufacture-adapt-vehicle">Build or adapt a vehicle</a></li></ul></div>
+        </li>
+        <li class="service" data-form="mortarboard">
+          <h3><a href="https://www.gov.uk/browse/education">Education and learning</a></h3>
+          <p>Includes student loans, admissions and apprenticeships</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-education"><span>5 topics</span><span class="sr"> in Education and learning</span></button>
+          <div class="topics" id="s-education" hidden><ul><li><a href="https://www.gov.uk/browse/education/find-course">Apprenticeships, 14 to 19 education and training for work</a></li><li><a href="https://www.gov.uk/browse/education/school-admissions-transport">School admissions and transport to school</a></li><li><a href="https://www.gov.uk/browse/education/school-life">Schools and curriculum</a></li><li><a href="https://www.gov.uk/browse/education/student-finance">Student finance</a></li><li><a href="https://www.gov.uk/browse/education/universities-higher-education">Universities and higher education</a></li></ul></div>
+        </li>
+        <li class="service" data-form="people">
+          <h3><a href="https://www.gov.uk/browse/employing-people">Employing people</a></h3>
+          <p>Includes pay, contracts, hiring and redundancies</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-employing-people"><span>8 topics</span><span class="sr"> in Employing people</span></button>
+          <div class="topics" id="s-employing-people" hidden><ul><li><a href="https://www.gov.uk/browse/employing-people/contracts">Contracts of employment and working hours</a></li><li><a href="https://www.gov.uk/browse/employing-people/dismissals-redundancies">Dismissing staff and redundancies</a></li><li><a href="https://www.gov.uk/browse/employing-people/health-safety">Health and safety at work</a></li><li><a href="https://www.gov.uk/browse/employing-people/payroll">Payroll</a></li><li><a href="https://www.gov.uk/browse/employing-people/pensions">Pensions for your staff</a></li><li><a href="https://www.gov.uk/browse/employing-people/recruiting-hiring">Recruiting and hiring</a></li><li><a href="https://www.gov.uk/browse/employing-people/time-off">Statutory leave and time off</a></li><li><a href="https://www.gov.uk/browse/employing-people/trade-unions">Trade unions and workers rights</a></li></ul></div>
+        </li>
+        <li class="service" data-form="tree">
+          <h3><a href="https://www.gov.uk/browse/environment-countryside">Environment and countryside</a></h3>
+          <p>Includes flooding, recycling, farming and wildlife</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-environment-countryside"><span>9 topics</span><span class="sr"> in Environment and countryside</span></button>
+          <div class="topics" id="s-environment-countryside" hidden><ul><li><a href="https://www.gov.uk/browse/environment-countryside/boats-waterways">Boats and waterways</a></li><li><a href="https://www.gov.uk/browse/environment-countryside/coasts">Coasts</a></li><li><a href="https://www.gov.uk/browse/environment-countryside/countryside">Countryside</a></li><li><a href="https://www.gov.uk/browse/environment-countryside/farming-land-management">Farming and land management</a></li><li><a href="https://www.gov.uk/browse/environment-countryside/fishing-hunting">Fishing and hunting</a></li><li><a href="https://www.gov.uk/browse/environment-countryside/flooding-extreme-weather">Flooding</a></li><li><a href="https://www.gov.uk/browse/environment-countryside/treasure-wrecks">Treasure and wrecks</a></li><li><a href="https://www.gov.uk/browse/environment-countryside/recycling-waste-management">Waste management</a></li><li><a href="https://www.gov.uk/browse/environment-countryside/wildlife-biodiversity">Wildlife and biodiversity</a></li></ul></div>
+        </li>
+        <li class="service" data-form="house">
+          <h3><a href="https://www.gov.uk/browse/housing-local-services">Housing and local services</a></h3>
+          <p>Owning or renting and council services</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-housing-local-services"><span>13 topics</span><span class="sr"> in Housing and local services</span></button>
+          <div class="topics" id="s-housing-local-services" hidden><ul><li><a href="https://www.gov.uk/browse/housing-local-services/council-housing-association">Council housing and housing associations</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/renting-property">Renting a property</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/buying-owning-property">Buying and owning a property</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/council-tax">Council Tax</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/landlords">Being a landlord and renting out a room</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/local-councils">Local councils and services</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/household-energy">Household energy</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/planning-permission-regulations-information">Planning permission and building regulations</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/repossessions-evictions">Repossessions, homelessness, emergency housing and evictions</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/recycling-rubbish">Recycling and rubbish</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/noise-neighbours">Noise, neighbours, pets and pests</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/streets-roads-pavements-buildings">Streets, roads, pavements and buildings</a></li><li><a href="https://www.gov.uk/browse/housing-local-services/safety-environment">Safety and the environment in your community</a></li></ul></div>
+        </li>
+        <li class="service" data-form="coin">
+          <h3><a href="https://www.gov.uk/browse/tax">Money and tax</a></h3>
+          <p>Includes debt and Self Assessment</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-tax"><span>8 topics</span><span class="sr"> in Money and tax</span></button>
+          <div class="topics" id="s-tax" hidden><ul><li><a href="https://www.gov.uk/browse/tax/capital-gains">Capital Gains Tax</a></li><li><a href="https://www.gov.uk/browse/tax/court-claims-debt-bankruptcy">Court claims, debt and bankruptcy</a></li><li><a href="https://www.gov.uk/browse/tax/dealing-with-hmrc">Dealing with HMRC</a></li><li><a href="https://www.gov.uk/browse/tax/income-tax">Income Tax</a></li><li><a href="https://www.gov.uk/browse/tax/inheritance-tax">Inheritance Tax</a></li><li><a href="https://www.gov.uk/browse/tax/national-insurance">National Insurance</a></li><li><a href="https://www.gov.uk/browse/tax/self-assessment">Self Assessment</a></li><li><a href="https://www.gov.uk/browse/tax/vat">VAT</a></li></ul></div>
+        </li>
+        <li class="service" data-form="plane">
+          <h3><a href="https://www.gov.uk/browse/abroad">Passports, travel and living abroad</a></h3>
+          <p>Includes renewing passports and travel advice by country</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-abroad"><span>3 topics</span><span class="sr"> in Passports, travel and living abroad</span></button>
+          <div class="topics" id="s-abroad" hidden><ul><li><a href="https://www.gov.uk/browse/abroad/living-abroad">Living abroad</a></li><li><a href="https://www.gov.uk/browse/abroad/passports">Passports</a></li><li><a href="https://www.gov.uk/browse/abroad/travel-abroad">Travel abroad</a></li></ul></div>
+        </li>
+        <li class="service" data-form="passport">
+          <h3><a href="https://www.gov.uk/browse/visas-immigration">Visas and immigration</a></h3>
+          <p>Apply to visit, work, study, settle or seek asylum in the UK</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-visas-immigration"><span>12 topics</span><span class="sr"> in Visas and immigration</span></button>
+          <div class="topics" id="s-visas-immigration" hidden><ul><li><a href="https://www.gov.uk/browse/visas-immigration/what-you-need-to-do">What you need to do</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/tourist-short-stay-visas">Visit the UK</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/work-visas">Work in the UK</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/student-visas">Study in the UK</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/family-visas">Family in the UK</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/eu-eea-swiss">EU, EEA and Swiss citizens</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/ukrainian-nationals">Ukrainians and their families</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/commonwealth-british-nationals-overseas">Commonwealth citizens and British nationals (overseas)</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/settle-in-the-uk">Live permanently in the UK</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/asylum">Seek protection or asylum</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/immigration-appeals">Immigration appeals and status problems</a></li><li><a href="https://www.gov.uk/browse/visas-immigration/arriving-in-the-uk">Travelling to the UK</a></li></ul></div>
+        </li>
+        <li class="service" data-form="hardhat">
+          <h3><a href="https://www.gov.uk/browse/working">Working, jobs and pensions</a></h3>
+          <p>Includes holidays, finding a job and redundancy</p>
+          <button type="button" class="reveal" aria-expanded="false" aria-controls="s-working"><span>9 topics</span><span class="sr"> in Working, jobs and pensions</span></button>
+          <div class="topics" id="s-working" hidden><ul><li><a href="https://www.gov.uk/browse/working/armed-forces">Armed forces</a></li><li><a href="https://www.gov.uk/browse/working/finding-job">Finding a job</a></li><li><a href="https://www.gov.uk/browse/working/time-off">Holidays, time off, sick leave, maternity and paternity leave</a></li><li><a href="https://www.gov.uk/browse/working/redundancies-dismissals">Redundancies, dismissals and disciplinaries</a></li><li><a href="https://www.gov.uk/browse/working/state-pension">State Pension</a></li><li><a href="https://www.gov.uk/browse/working/workplace-personal-pensions">Workplace and personal pensions</a></li><li><a href="https://www.gov.uk/browse/working/contract-working-hours">Your contract and working hours</a></li><li><a href="https://www.gov.uk/browse/working/tax-minimum-wage">Your pay, tax and the National Minimum Wage</a></li><li><a href="https://www.gov.uk/browse/working/rights-trade-unions">Your rights at work and trade unions</a></li></ul></div>
+        </li>
+    </ul>
+  </section>
+
+  <div class="rest">
+    <section class="today" aria-labelledby="h-today">
+      <h2 id="h-today">Today</h2>
+      <div class="prose">
+        <p id="today"></p>
+        <p id="next"></p>
+        <form id="where" novalidate>I live in
+          <label class="sr" for="nation">Your nation</label><select id="nation"><option value="">the UK</option><option value="england">England</option><option value="scotland">Scotland</option><option value="wales">Wales</option><option value="northern-ireland">Northern Ireland</option></select>
+          and my postcode is
+          <label class="sr" for="postcode">Your postcode</label><input id="postcode" type="text" autocomplete="postal-code" autocapitalize="characters" spellcheck="false" maxlength="10" placeholder="SW1A 2AA" aria-describedby="council"><button type="submit" aria-label="Find your council"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500 19.500 12 13 18.500"/></svg></button>
+        </form>
+        <p id="council" role="status"></p>
+        <p class="fine">Your nation and council stay in this browser. Your postcode is not kept. <button type="button" id="forget" hidden>Forget them</button></p>
+      </div>
+    </section>
+
+    <section class="featured" aria-labelledby="h-featured">
+      <h2 id="h-featured">Featured</h2>
+      <ul><li><a href="https://www.gov.uk/self-assessment-tax-returns">Self Assessment</a><p>Find out about Self Assessment tax returns and when they are due.</p></li><li><a href="https://www.gov.uk/find-a-job">Find a job</a><p>Search and apply for jobs in England, Scotland and Wales.</p></li><li><a href="https://www.gov.uk/check-national-insurance-record">National Insurance</a><p>Check your record to see if you can add more contributions.</p></li><li><a href="https://www.gov.uk/guidance/download-the-govuk-app">Get the GOV.UK app</a><p>Your government services and information, on the go.</p></li></ul>
+    </section>
+
+    <section class="activity" aria-labelledby="h-activity">
+      <h2 id="h-activity">Government activity</h2>
+      <div>
+        <ul class="news" id="news"></ul>
+        <ul class="kinds"><li><a href="https://www.gov.uk/government/organisations">Departments</a><p>Departments, agencies and public bodies</p></li><li><a href="https://www.gov.uk/search/news-and-communications">News</a><p>News stories, speeches, letters and notices</p></li><li><a href="https://www.gov.uk/search/guidance-and-regulation">Guidance and regulation</a><p>Detailed guidance, regulations and rules</p></li><li><a href="https://www.gov.uk/search/research-and-statistics">Research and statistics</a><p>Reports, analysis and official statistics</p></li><li><a href="https://www.gov.uk/search/policy-papers-and-consultations">Policy papers and consultations</a><p>Consultations and strategy</p></li><li><a href="https://www.gov.uk/search/transparency-and-freedom-of-information-releases">Transparency documents</a><p>Data, Freedom of Information releases and corporate reports</p></li></ul>
+      </div>
+    </section>
+
+    <section class="urgent" id="urgent" aria-labelledby="h-urgent">
+      <h2 id="h-urgent">Urgent help</h2>
+      <ul>
+        <li><a href="tel:999">999</a><p>Police, ambulance, fire or coastguard, when someone is in danger now.</p></li>
+        <li data-nations="england scotland wales"><a href="tel:111">111</a><p>Urgent medical help when it is not an emergency.</p></li>
+        <li data-nations="only northern-ireland"><a class="long" href="https://www.nidirect.gov.uk/articles/gp-out-hours-service">GP out of hours</a><p>Urgent medical help when your surgery is closed.</p></li>
+        <li><a href="tel:101">101</a><p>Police, when it is not an emergency.</p></li>
+        <li><a class="long" href="tel:116123">116 123</a><p>Samaritans. Someone to talk to, free, day or night.</p></li>
+        <li><a class="long" id="abuse-number" href="tel:08082000247">0808 2000 247</a><p id="abuse-text"></p></li>
+      </ul>
+    </section>
+
+    <section class="more" aria-labelledby="h-more">
+      <h2 id="h-more">More on GOV.UK</h2>
+      <ul><li><a href="https://www.gov.uk/log-in-register-hmrc-online-services">HMRC services: sign in</a></li><li><a href="https://www.gov.uk/check-mot-history">Check MOT history of a vehicle</a></li><li><a href="https://www.gov.uk/vehicle-tax">Tax your vehicle</a></li><li><a href="https://www.gov.uk/universal-credit">Universal Credit</a></li><li><a href="https://www.gov.uk/foreign-travel-advice">Foreign travel advice</a></li><li><a href="https://www.gov.uk/state-pension-age">Check your State Pension age</a></li><li><a href="https://www.gov.uk/sign-in-childcare-account">Childcare account: sign in</a></li><li><a href="https://www.gov.uk/student-finance-register-login">Student finance: sign in</a></li><li><a href="https://www.gov.uk/self-assessment-tax-returns">Self Assessment tax returns</a></li><li><a href="https://www.gov.uk/apply-renew-passport">Apply for a passport</a></li></ul>
+    </section>
+
+    <footer>
+      <div><h2>Services and information</h2><ul><li><a href="https://www.gov.uk/browse/benefits">Benefits</a></li><li><a href="https://www.gov.uk/browse/births-deaths-marriages">Births, deaths, marriages and care</a></li><li><a href="https://www.gov.uk/browse/business">Business and self-employed</a></li><li><a href="https://www.gov.uk/browse/childcare-parenting">Childcare and parenting</a></li><li><a href="https://www.gov.uk/browse/citizenship">Citizenship and living in the UK</a></li><li><a href="https://www.gov.uk/browse/justice">Crime, justice and the law</a></li><li><a href="https://www.gov.uk/browse/disabilities">Disabled people</a></li><li><a href="https://www.gov.uk/browse/driving">Driving and transport</a></li><li><a href="https://www.gov.uk/browse/education">Education and learning</a></li><li><a href="https://www.gov.uk/browse/employing-people">Employing people</a></li><li><a href="https://www.gov.uk/browse/environment-countryside">Environment and countryside</a></li><li><a href="https://www.gov.uk/browse/housing-local-services">Housing and local services</a></li><li><a href="https://www.gov.uk/browse/tax">Money and tax</a></li><li><a href="https://www.gov.uk/browse/abroad">Passports, travel and living abroad</a></li><li><a href="https://www.gov.uk/browse/visas-immigration">Visas and immigration</a></li><li><a href="https://www.gov.uk/browse/working">Working, jobs and pensions</a></li></ul></div>
+      <div><h2>Government activity</h2><ul><li><a href="https://www.gov.uk/government/organisations">Departments</a></li><li><a href="https://www.gov.uk/search/news-and-communications">News</a></li><li><a href="https://www.gov.uk/search/guidance-and-regulation">Guidance and regulation</a></li><li><a href="https://www.gov.uk/search/research-and-statistics">Research and statistics</a></li><li><a href="https://www.gov.uk/search/policy-papers-and-consultations">Policy papers and consultations</a></li><li><a href="https://www.gov.uk/search/transparency-and-freedom-of-information-releases">Transparency</a></li><li><a href="https://www.gov.uk/government/how-government-works">How government works</a></li><li><a href="https://www.gov.uk/government/get-involved">Get involved</a></li></ul></div>
+      <div><h2>Support links</h2><ul><li><a href="https://www.gov.uk/help">Help</a></li><li><a href="https://www.gov.uk/help/privacy-notice">Privacy</a></li><li><a href="https://www.gov.uk/help/cookies">Cookies</a></li><li><a href="https://www.gov.uk/help/accessibility-statement">Accessibility statement</a></li><li><a href="https://www.gov.uk/contact">Contact</a></li><li><a href="https://www.gov.uk/help/terms-conditions">Terms and conditions</a></li><li><a href="https://www.gov.uk/cymraeg" lang="cy">Rhestr o Wasanaethau Cymraeg</a></li><li><a href="https://www.gov.uk/government/organisations/government-digital-service">Government Digital Service</a></li></ul></div>
+      <p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. GOV.One is an unofficial design concept by <a href="/projects/gov-one/">Metro Studio</a>, not made, endorsed or approved by the Government Digital Service or any part of government. It is not connected to GOV.UK One Login. Links go to the real services. <a href="about.html">About this concept, privacy and limits</a>.</p>
+    </footer>
+  </div>
+</main>
+
+<section class="answer" id="answer" aria-label="Answer" hidden>
+  <div class="answer-in">
+    <div class="answer-top"><button type="button" class="done" id="done">Done</button><span>Design concept, not a government website</span></div>
+    <div id="turns"></div>
+    <form class="follow" id="follow">
+      <label class="sr" for="f">Ask a follow-up question</label>
+      <input id="f" type="text" maxlength="500" autocomplete="off" enterkeyhint="go" placeholder="And then?">
+      <button type="submit" aria-label="Ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 5.500 19.500 12 13 18.500"/></svg></button>
+    </form>
+    <p class="fine" id="engine"></p>
+  </div>
+  <p class="sr" role="status" id="status"></p>
+</section>
+</body>
+</html>

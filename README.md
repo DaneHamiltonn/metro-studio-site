@@ -33,6 +33,7 @@ src/
 ├── privacy.njk, 404.njk
 ├── _data/                    site.json (email, URL), serviceList.json, apps.json
 ├── _includes/                layouts (base, project, service) and partials (nav, footer, cards)
+├── concepts/                 Interactive concepts, copied as they are (gov-one)
 ├── admin/                    The CMS: index.html and config.yml
 └── assets/                   CSS, JS, images (project screenshots in assets/img/projects)
 brand/                        The M mark as SVG (black, white, current colour) and the original logo
@@ -41,6 +42,10 @@ eleventy.config.js            Build settings
 ```
 
 The old `/enroute/` and `/mywashingline/` addresses redirect to their new homes under `/apps/`.
+
+## GOV.One
+
+The case study is `src/projects/gov-one.md` and the concept is `src/concepts/gov-one/`. It works from this site alone. Its AI and council lookup run in a small free Cloudflare Worker, set in `config.js` there. If that is empty or down, the concept carries on with GOV.UK's own search.
 
 ## Working on your Mac
 

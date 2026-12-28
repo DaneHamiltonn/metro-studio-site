@@ -6,6 +6,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/favicon.svg": "favicon.svg" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
 
+  // Interactive concepts are finished pages with their own code: copy, don't build.
+  eleventyConfig.ignores.add("src/concepts/**");
+  eleventyConfig.addPassthroughCopy({ "src/concepts": "concepts" });
+
   // Projects, in the order set in the CMS (lower first), then newest first.
   eleventyConfig.addCollection("projects", (api) =>
     api.getFilteredByGlob("src/projects/*.md").sort((a, b) =>

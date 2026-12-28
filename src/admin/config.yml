@@ -66,6 +66,8 @@ collections:
         options: [Ongoing, Completed, Concept]
         default: Ongoing
       - { name: url, label: Website address, widget: string, required: false, hint: "Include https://" }
+      - { name: demo, label: Concept address, widget: string, required: false, hint: "For a concept hosted on this site, e.g. /concepts/gov-one/. Adds an 'Open the concept' button." }
+      - { name: demo_note, label: Note beside the button, widget: string, required: false }
       - { name: platform, label: Platform, widget: string, required: false, hint: "e.g. Webflow E-commerce, Squarespace, Custom website" }
       - name: services
         label: Services
