@@ -1,12 +1,13 @@
 ---
-title: GOV.One Concept
+title: GOV.One
 client: Self-initiated
 sector: Public services
 headline: One question. Everything government does.
 summary: A concept that asks what finding a government service could feel like. Say what you need and a single piece of porcelain becomes it, with the right GOV.UK page already waiting.
 year_start: 2026
-year_end: "2026"
+year_end: '2026'
 status: Concept
+url: ''
 demo: /concepts/gov-one/
 demo_note: An unofficial concept. Not a government website.
 platform: Custom website
@@ -15,10 +16,8 @@ services:
   - Web design
 cover: /assets/img/projects/gov-one-desktop.jpg
 mobile: /assets/img/projects/gov-one-mobile.jpg
-accent: "#bfd3f7"
-accent_text: "#101a33"
-featured: false
-order: 6
+accent: '#bfd3f7'
+accent_text: '#101a33'
 highlights:
   - Eighteen forms, modelled in code and drawn live in the browser
   - Real GOV.UK pages appear before you finish the word
@@ -34,6 +33,8 @@ gallery:
     caption: All sixteen topics, each with a form of its own.
   - image: /assets/img/projects/gov-one-urgent.jpg
     caption: The numbers that matter, at the size they deserve.
+featured: false
+order: 6
 ---
 
 ## The brief
