@@ -33,7 +33,7 @@ src/
 ├── privacy.njk, 404.njk
 ├── _data/                    site.json (email, URL), serviceList.json, apps.json
 ├── _includes/                layouts (base, project, service) and partials (nav, footer, cards)
-├── concepts/                 Interactive concepts, copied as they are (gov-one)
+├── concepts/                 Interactive concepts, copied as they are (gov-one, newcastle)
 ├── admin/                    The CMS: index.html and config.yml
 └── assets/                   CSS, JS, images (project screenshots in assets/img/projects)
 brand/                        The M mark as SVG (black, white, current colour) and the original logo
@@ -50,6 +50,8 @@ The editor's code comes from this site, at the version fixed in `package.json`, 
 ## GOV.One
 
 The case study is `src/projects/gov-one.md` and the concept is `src/concepts/gov-one/`. It works from this site alone. Its AI and council lookup run in a small free Cloudflare Worker, set in `config.js` there. If that is empty or down, the concept carries on with GOV.UK's own search.
+
+The Newcastle concept works the same way: `src/projects/newcastle-council.md` and `src/concepts/newcastle/`, with version one in its `gds/` folder. It has its own separate Worker, `newcastle-concept-api`. The files there are generated, so change the originals and rebuild instead of editing them here.
 
 ## Working on your Mac
 
