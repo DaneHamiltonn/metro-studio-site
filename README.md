@@ -53,6 +53,13 @@ When a page is shared on WhatsApp, iMessage, LinkedIn and so on, it shows a pict
 - Chat apps remember a preview for a while, and messages already sent won't change.
 - `src/apple-touch-icon.png` is the icon iPhones use for Favourites and the Home Screen.
 
+## Google and other search engines
+
+- Titles for search results come from `search_title` (or `title`) at the top of each page; descriptions from `description`, or a project's Summary.
+- `tools/search-facts.mjs` tells search engines who the studio is, what each page is and where it sits. It uses `src/_data/site.json`, so keep the email, location and profile links there correct, and only add facts that are true and visible on the site.
+- `/sitemap.xml` and `/llms.txt` update themselves.
+- To prove ownership to Google Search Console, put its code in `google_verification` in `src/_data/site.json`.
+
 ## Keeping it safe
 
 The editor's code comes from this site, at the version fixed in `package.json`, so nobody else can change it. To update it: `npm install -D -E @sveltia/cms@<version>`, change the version number in `src/admin/index.html` too, test `/admin`, then publish. Sign in with a fine-grained GitHub token that covers this repository only.

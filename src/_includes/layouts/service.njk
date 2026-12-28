@@ -4,7 +4,7 @@ layout: layouts/base.njk
 <section class="hero">
   <div class="wrap">
     <a class="back reveal" href="/services/">All services</a>
-    <span class="eyebrow reveal">{{ title }}</span>
+    <span class="eyebrow reveal">{{ title }} in {{ site.location }}</span>
     <h1 class="display reveal d1" style="max-width: 14ch;">{{ headline | safe }}</h1>
     <p class="lede reveal d2">{{ intro }}</p>
     <div class="actions reveal d3"><a class="btn large" href="mailto:{{ site.email }}?subject={{ title | urlencode }}%20enquiry">Talk to us about {{ title | lower }}</a></div>

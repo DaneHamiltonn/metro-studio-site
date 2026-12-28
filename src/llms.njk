@@ -1,0 +1,26 @@
+---
+permalink: /llms.txt
+eleventyExcludeFromCollections: true
+---
+# {{ site.name }}
+
+> An independent design studio in {{ site.location }}, {{ site.region }}. Brand design, graphic design, web design, app development and analytics.
+
+## Services
+{% for s in serviceList %}
+- [{{ s.name }}]({{ site.url }}/services/{{ s.slug }}/): {{ s.blurb | safe }}
+{%- endfor %}
+
+## Projects
+{% for p in collections.projects %}
+- [{{ p.data.title | safe }}]({{ site.url }}{{ p.url }}): {% if p.data.status == "Concept" %}Concept. {% endif %}{{ p.data.summary | safe }}
+{%- endfor %}
+
+## Apps
+{% for a in apps %}
+- [{{ a.name }}]({{ site.url }}{{ a.url }}): {{ a.blurb | safe }} {{ a.status | safe }}.
+{%- endfor %}
+
+## Contact
+- Email: {{ site.email }}
+- Website: {{ site.url }}

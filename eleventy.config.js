@@ -1,7 +1,9 @@
 // Metro Studio — Eleventy configuration.
 // Pages live in src/, projects (edited in the CMS at /admin) live in src/projects/.
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import path from "node:path";
+import { factsTag } from "./tools/search-facts.mjs";
 import { shareImage, shareTags } from "./tools/share-images.mjs";
 
 const site = JSON.parse(fs.readFileSync("src/_data/site.json", "utf8"));
@@ -49,6 +51,14 @@ export default function (eleventyConfig) {
     const image = await shareImage(OUTPUT, slug(url), { ...card, projects: used });
     const alt = card?.alt || (used.length ? `Work by ${site.name}` : `The ${site.name} M`);
     return shareTags(site, { title, description, url, image, alt });
+  });
+
+  // Facts for Google: who we are, what each page is and where it sits.
+  eleventyConfig.addShortcode("facts", (page) => factsTag(site, page));
+
+  // The day a page's file last changed, for the sitemap.
+  eleventyConfig.addFilter("lastChanged", (file) => {
+    try { return execFileSync("git", ["log", "-1", "--format=%cs", "--", file], { encoding: "utf8" }).trim(); } catch { return ""; }
   });
 
   // The concepts are copied as they are, so their previews are added to the finished copies.

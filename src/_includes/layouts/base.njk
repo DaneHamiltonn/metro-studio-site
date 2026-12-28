@@ -6,8 +6,8 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-{%- if title and not homepage %}{% set fullTitle = title + " — Metro Studio" %}{% else %}{% set fullTitle = "Metro Studio — Design studio, Newcastle" %}{% endif %}
-{%- set about = description or summary or "Metro Studio is an independent design studio in Newcastle. Brand design, graphic design, web design, app development and analytics." %}
+{%- if title and not homepage %}{% set fullTitle = (search_title or title) + " — Metro Studio" %}{% else %}{% set fullTitle = "Metro Studio — Design studio in Newcastle upon Tyne" %}{% endif %}
+{%- set about = description or summary or "Metro Studio is an independent design studio in Newcastle upon Tyne. Brand design, graphic design, web design, app development and analytics." %}
 {%- set isProject = layout == "layouts/project.njk" %}
 {%- set card = shareCards[page.url] %}
 {%- set cardProjects = [] %}
@@ -18,7 +18,9 @@
 <meta name="description" content="{{ about }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 {% share { url: page.url, title: fullTitle, description: about, project: project, card: card, projects: cardProjects } %}
-{% if noindex %}<meta name="robots" content="noindex">{% endif %}
+{% if noindex %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="max-image-preview:large">
+{% facts { url: page.url, title: title, headline: headline, description: about, layout: layout, year: year_start, client: client, status: status, website: url } %}{% endif %}
+{% if homepage and site.google_verification %}<meta name="google-site-verification" content="{{ site.google_verification }}">{% endif %}
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
 <link rel="icon" href="{{ favicon or '/favicon.svg' }}">
