@@ -1,12 +1,13 @@
 ---
-title: Newcastle Council Concept
+title: Newcastle City Council
 client: Self-initiated
 sector: Local government
 headline: A council homepage your nan could use.
 summary: Our own city's council has a homepage that makes simple things hard, and everyone seems fine with it. So we redesigned it for the person who finds it hardest.
 year_start: 2026
-year_end: "2026"
+year_end: '2026'
 status: Concept
+url: ''
 demo: /concepts/newcastle/
 demo_note: An unofficial concept. Not the council's website.
 platform: Custom website
@@ -15,10 +16,8 @@ services:
   - Web design
 cover: /assets/img/projects/newcastle-desktop.jpg
 mobile: /assets/img/projects/newcastle-mobile.jpg
-accent: "#e2a722"
-accent_text: "#15172a"
-featured: false
-order: 7
+accent: '#e2a722'
+accent_text: '#15172a'
 highlights:
   - Designed around one person, a nervous first-timer on a tablet
   - Ask in your own words, by typing or speaking
@@ -34,6 +33,8 @@ gallery:
     caption: A short, plain answer from the council's own pages, with a person to check it with.
   - image: /assets/img/projects/newcastle-footer.jpg
     caption: The Castle Keep, far too big for the page.
+featured: false
+order: 7
 ---
 
 ## The brief
