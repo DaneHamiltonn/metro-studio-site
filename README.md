@@ -50,7 +50,7 @@ The editor's code comes from this site, at the version fixed in `package.json`, 
 - Every page has a Content Security Policy, so only this site's own files can run. If you add something from another website (a video, a font, analytics), it stays blocked until you allow it in `src/_includes/layouts/base.njk`.
 - The publishing steps in `.github/workflows/pages.yml` are fixed to exact versions. Dependabot suggests updates each week.
 - Commit with GitHub's private address (`…@users.noreply.github.com`), never a personal one. This repository is public.
-- Check screenshots for real names before publishing them.
+- `tools/privacy-check.mjs` looks for private email addresses, computer names, folder paths and hidden details in photos. It runs before every publish, and on the studio's Mac before anything is sent to GitHub. It can't read words inside a picture, so check screenshots for real names yourself.
 
 ## GOV.One
 
