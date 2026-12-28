@@ -4,3 +4,7 @@ node_modules
 _site.nosync/
 dns-backup-*.md
 node_modules.nosync/
+_site/
+.env*
+.dev.vars*
+!.env.example

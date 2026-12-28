@@ -1,0 +1,12 @@
+# Weekly checks for updates to the build tools and the publishing steps.
+# New versions wait a week first, so a hijacked release is likely to be spotted before it gets here.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: weekly }
+    cooldown: { default-days: 7 }

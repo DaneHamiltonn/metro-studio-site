@@ -47,6 +47,11 @@ The old `/enroute/` and `/mywashingline/` addresses redirect to their new homes 
 
 The editor's code comes from this site, at the version fixed in `package.json`, so nobody else can change it. To update it: `npm install -D -E @sveltia/cms@<version>`, change the version number in `src/admin/index.html` too, test `/admin`, then publish. Sign in with a fine-grained GitHub token that covers this repository only.
 
+- Every page has a Content Security Policy, so only this site's own files can run. If you add something from another website (a video, a font, analytics), it stays blocked until you allow it in `src/_includes/layouts/base.njk`.
+- The publishing steps in `.github/workflows/pages.yml` are fixed to exact versions. Dependabot suggests updates each week.
+- Commit with GitHub's private address (`…@users.noreply.github.com`), never a personal one. This repository is public.
+- Check screenshots for real names before publishing them.
+
 ## GOV.One
 
 The case study is `src/projects/gov-one.md` and the concept is `src/concepts/gov-one/`. It works from this site alone. Its AI and council lookup run in a small free Cloudflare Worker, set in `config.js` there. If that is empty or down, the concept carries on with GOV.UK's own search.

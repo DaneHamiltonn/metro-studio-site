@@ -2,6 +2,9 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
+{# Only this site's own files may load, so injected code can't run or reach the CMS sign-in, which shares this address. #}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{% if title and not homepage %}{{ title }} — Metro Studio{% else %}Metro Studio — Design studio, Newcastle{% endif %}</title>
 <meta name="description" content="{{ description or 'Metro Studio is an independent design studio in Newcastle. Brand design, graphic design, web design, app development and analytics.' }}">
