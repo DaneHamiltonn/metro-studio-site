@@ -2,9 +2,10 @@
 // plain web hosting. A small helper on Cloudflare adds AI, half-typed words and
 // council lookup. If it is missing, busy or over its limit, nothing breaks.
 
-import { API } from './config.js?v=5f96a6f1';
-import { bestBet, care } from './bestbets.js?v=5f96a6f1';
-import { GOVUK, govuk, document as page, summary, search, passages, pageText, keywords, nationOf } from './govuk.js?v=5f96a6f1';
+import { API } from './config.js?v=82ca6ec1';
+import { sensitive } from './sensitive.js?v=82ca6ec1';
+import { bestBet, care } from './bestbets.js?v=82ca6ec1';
+import { GOVUK, govuk, document as page, summary, search, passages, pageText, keywords, nationOf } from './govuk.js?v=82ca6ec1';
 
 async function helper(path, body, signal, limit = 15000) {
   if (!API) return null;
@@ -20,9 +21,11 @@ async function helper(path, body, signal, limit = 15000) {
   }
 }
 
-// `gentle` means the words suggest grief, abuse or crisis. Those questions never
-// leave for the helper or any AI: only GOV.UK sees them.
+// `gentle` means this conversation has touched on grief, abuse or crisis. Nothing
+// in it leaves for the helper or any AI: only GOV.UK sees it. The words are
+// checked again here, so forgetting to pass `gentle` cannot leak them.
 export async function ask({ question, previous, nation, gentle, signal }) {
+  gentle ||= sensitive(question, previous);
   if (!gentle) {
     const reply = await helper('/api/ask', { question, previous, nation }, signal);
     if (reply?.status === 200) return reply.data;
@@ -53,10 +56,10 @@ async function fromGovuk(question, previous) {
   };
 }
 
-export async function suggest(q, gentle, signal) {
+export async function suggest(q, signal) {
   const chosen = care(q);
   if (chosen) return { meant: '', pages: (await Promise.all(chosen.map(page))).filter((d) => d?.title).map(summary) };
-  if (!gentle) {
+  if (!sensitive(q)) {
     const reply = await helper('/api/suggest', { q }, signal, 4000);
     if (reply?.status === 200) return reply.data;
   }

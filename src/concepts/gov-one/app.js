@@ -1,5 +1,6 @@
-import { createForm, oklch } from './form.js?v=5f96a6f1';
-import * as engine from './engine.js?v=5f96a6f1';
+import { createForm, oklch } from './form.js?v=82ca6ec1';
+import { QUIET, sensitive } from './sensitive.js?v=82ca6ec1';
+import * as engine from './engine.js?v=82ca6ec1';
 
 const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
@@ -23,7 +24,7 @@ const PALE = new Set(['duck', 'coin', 'hardhat', 'teacup']); // yellows need a l
 // The first entry matters most. For grief, loss, abuse and crisis nothing should
 // be playful: no object, no colour, no movement. Just the dot, and the help.
 const WORDS = [
-  ['quiet', /\b(died|dead|death|dies|dying|passed away|killed)\b|funeral|cremat|coroner|probate|bereave|widow|stillb|miscarr|abortion|terminat(ed|ion) (of )?(my |a )?pregnan|pregnancy loss|(lost|losing|loss of) (my |our |a |the )?(baby|babies|child|children|son|daughter|kids?|mum|dad|mother|father|husband|wife|partner|home|house)|terminal(ly)? ill|end of life|cancer|suicid|kill (my|him|her|them)sel|self.?harm|want to die|abuse|abusive|(hits?|hitting|hurts?|beats?|threatens?|threatening|controls?|stalk(s|ing)?) me|violen|rape|sexual(ly)? assault|assault|forced marriage|\bfgm\b|slavery|traffick|missing person|homeless|evict|repossess|divorc|separat(ed|ing|ion)|deport|food bank|bailiff|\bdebts?\b|in care|taken into care|custody/],
+  ['quiet', QUIET],
   ['badge', /blue bad|disabled (badge|park)|park.*disab/],
   ['passport', /passport|\bvisa|evisa|immigra|asylum|settle(d|ment)|citizenship test|sponsor|share code/],
   ['plane', /travel|abroad|holiday(s)? (in|to)|flight|fly|embassy|foreign|\beta\b|ehic|ghic/],
@@ -42,7 +43,7 @@ const WORDS = [
   ['tree', /flood|environment|farm|wildlife|tree|countryside|river|waste|fishing|energy|weather|garden/],
   ['teacup', /vot(e|ing)|elect(ion|oral)|citizen|volunteer|honours|life in the uk|parliament|census|king|tea\b/],
 ];
-const formFor = (text) => { const t = ` ${text.toLowerCase()} `; return WORDS.find(([, re]) => re.test(t))?.[0]; };
+const formFor = (text) => { if (sensitive(text)) return 'quiet'; const t = ` ${text.toLowerCase()} `; return WORDS.find(([, re]) => re.test(t))?.[0]; };
 
 const small = () => innerWidth < 861;
 const canvas = $('#room');
@@ -193,7 +194,7 @@ function suggest(value) {
   lookTimer = setTimeout(async () => {
     const mine = looking = new AbortController();
     try {
-      const { pages, meant } = await engine.suggest(q, formFor(q) === 'quiet', mine.signal);
+      const { pages, meant } = await engine.suggest(q, mine.signal);
       if (mine.signal.aborted || asking) return;
       const fresh = matches.hidden;
       $('ul', matches).replaceChildren(...pages.map((p) => el('li', {}, el('a', { href: safe(p.url) }, el('span', { textContent: p.title }), ' ', el('small', { textContent: p.description })))));
@@ -366,6 +367,7 @@ const answer = $('#answer');
 const turnsEl = $('#turns');
 const status = $('#status');
 let turns = [];
+let tender = false; // once a conversation turns to grief or danger it stays quiet, until it is closed
 let running = null;
 let back = 0;
 
@@ -380,7 +382,7 @@ function openAnswer() {
 }
 function closeAnswer() {
   running?.abort(); running = null;
-  asking = false; turns = [];
+  asking = false; turns = []; tender = false;
   answer.hidden = true; turnsEl.replaceChildren(); status.textContent = '';
   document.body.classList.remove('asking');
   $('#main').inert = $('#bar').inert = false;
@@ -435,7 +437,8 @@ async function ask(question) {
   running?.abort();
   const mine = running = new AbortController();
   looking?.abort(); clearTimeout(lookTimer);
-  show(formFor(question) || shown);
+  tender ||= sensitive(question);
+  show(tender ? 'quiet' : formFor(question) || shown);
   openAnswer();
   if (turns.at(-1)?.role === 'user') turns.pop();
   turns.push({ role: 'user', text: question });
@@ -459,7 +462,7 @@ async function ask(question) {
   const elsewhere = action('Search GOV.UK', `https://www.gov.uk/search/all?keywords=${encodeURIComponent(question)}`);
   try {
     const previous = turns.filter((t) => t.role === 'user').at(-2)?.text;
-    const { how, text, ai, pages, action: next, limit } = await engine.ask({ question, previous, nation: place.nation, gentle: formFor(question) === 'quiet', signal: mine.signal });
+    const { how, text, ai, pages, action: next, limit } = await engine.ask({ question, previous, nation: place.nation, gentle: tender, signal: mine.signal });
     if (mine.signal.aborted) return;
     if (!pages.length) {
       if (now) reply.remove(); // the number above is the answer
