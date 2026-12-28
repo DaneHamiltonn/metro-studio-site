@@ -2,10 +2,10 @@
 // plain web hosting. A small helper on Cloudflare adds AI, half-typed words and
 // council lookup. If it is missing, busy or over its limit, nothing breaks.
 
-import { API } from './config.js?v=82ca6ec1';
-import { sensitive } from './sensitive.js?v=82ca6ec1';
-import { bestBet, care } from './bestbets.js?v=82ca6ec1';
-import { GOVUK, govuk, document as page, summary, search, passages, pageText, keywords, nationOf } from './govuk.js?v=82ca6ec1';
+import { API } from './config.js?v=090e1abf';
+import { sensitive } from './sensitive.js?v=090e1abf';
+import { bestBet, care } from './bestbets.js?v=090e1abf';
+import { GOVUK, govuk, document as page, summary, search, passages, pageText, keywords, nationOf } from './govuk.js?v=090e1abf';
 
 async function helper(path, body, signal, limit = 15000) {
   if (!API) return null;
