@@ -1,6 +1,7 @@
 // Metro Studio — Eleventy configuration.
 // Pages live in src/, projects (edited in the CMS at /admin) live in src/projects/.
 import { execFileSync } from "node:child_process";
+import { createHash } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { factsTag } from "./tools/search-facts.mjs";
@@ -52,6 +53,12 @@ export default function (eleventyConfig) {
     const alt = card?.alt || (used.length ? `Work by ${site.name}` : `The ${site.name} M`);
     return shareTags(site, { title, description, url, image, alt });
   });
+
+  // Adds a code to a file's address that changes whenever the file does. Without it, browsers can show
+  // a new page with old styles they saved earlier.
+  eleventyConfig.addFilter("versioned", (url) =>
+    `${url}?v=${createHash("sha256").update(fs.readFileSync(path.join("src", url))).digest("hex").slice(0, 8)}`
+  );
 
   // Facts for Google: who we are, what each page is and where it sits.
   eleventyConfig.addShortcode("facts", (page) => factsTag(site, page));
