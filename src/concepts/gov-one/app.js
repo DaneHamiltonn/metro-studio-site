@@ -44,7 +44,12 @@ const WORDS = [
 ];
 const formFor = (text) => { const t = ` ${text.toLowerCase()} `; return WORDS.find(([, re]) => re.test(t))?.[0]; };
 
-const room = createForm($('#room'), { calm });
+const small = () => innerWidth < 861;
+const canvas = $('#room');
+const room = createForm(canvas, { calm, onColour: (css) => { pageColour = css; paint(); } });
+let pageColour = '';
+// On a phone the page itself takes the room's colour, right to the edges of the screen.
+function paint() { document.documentElement.style.backgroundColor = room && small() ? pageColour : ''; }
 let shown = 'dot';
 function show(name, neutral = false) {
   shown = name;
@@ -61,23 +66,38 @@ function show(name, neutral = false) {
 
 // ---------------------------------------------------------------- Where the form sits
 
-const small = () => innerWidth < 861;
 let asking = false;
 let current = null; // the service in the middle of the screen
 const services = $$('.service');
+
+// On a phone the porcelain is part of the page: it scrolls with the question, is
+// pinned above the services, and sits at the top of an answer. The browser does
+// the moving, so it can never lag behind the words.
+const SLOTS = { hero: $('#slot-hero'), services: $('#slot-services'), answer: $('#slot-answer') };
+function settle() {
+  const phone = small();
+  const home = !phone ? document.body : asking ? SLOTS.answer : SLOTS.hero.getBoundingClientRect().bottom < 0 ? SLOTS.services : SLOTS.hero;
+  if (canvas.parentNode === home && phone === settle.phone) return;
+  settle.phone = phone;
+  room?.flat(phone);
+  if (canvas.parentNode !== home) home.prepend(canvas);
+  paint();
+  room?.moved();
+}
 
 function arrange() {
   const vh = innerHeight;
   const list = $('#services').getBoundingClientRect();
   const rest = $('.rest').getBoundingClientRect();
   let lift = 0;
-  if (asking) {
-    if (small()) room?.place(0.5, 0.81, 0.13); else room?.place(0.78, 0.53, 0.235);
+  settle();
+  if (small()) room?.place(0.5, 0.55, 0.32);
+  else if (asking) {
+    room?.place(0.78, 0.53, 0.235);
   } else if (list.top > vh * 0.45) {
-    if (small()) room?.place(0.5, 0.745, 0.2); else room?.place(0.775, 0.535, 0.275);
-    lift = small() ? Math.max(0, scrollY / vh) : 0; // on a phone it scrolls away with the question
+    room?.place(0.775, 0.535, 0.275);
   } else {
-    if (small()) room?.place(0.5, 0.78, 0.17); else room?.place(0.76, 0.53, 0.245);
+    room?.place(0.76, 0.53, 0.245);
     lift = Math.max(0, (vh * 0.98 - rest.top) / vh); // leaves with the page
   }
   room?.lift(lift);
@@ -99,15 +119,21 @@ function arrange() {
     current?.classList.remove('on');
     best?.classList.add('on');
     current = best;
-    const at = services.indexOf(best);
-    services.forEach((s, i) => s.classList.toggle('past', i < at));
     if (best) show(best.dataset.form);
     else if (!asking && list.top >= vh * 0.45) show(formFor(input.value) || 'dot');
+    else if (!asking && small()) show('dot'); // the page goes back to its own grey
   }
 }
+// Words slide under the pinned porcelain. Once they are well behind it they fade,
+// or they would show again above it, behind the phone's clock.
+const under = new IntersectionObserver((all) => {
+  for (const { target, isIntersecting, boundingClientRect: r, rootBounds } of all) target.classList.toggle('gone', !isIntersecting && r.bottom <= (rootBounds?.top ?? 0) + 1);
+}, { rootMargin: '-14% 0px 0px 0px' });
+for (const n of $$('#h-services, .service h3, .service > p, .reveal, .topics li')) under.observe(n);
+
 let queued = false;
 const rearrange = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; arrange(); }); } };
-addEventListener('scroll', rearrange, { passive: true });
+addEventListener('scroll', () => { room?.scrolling(); rearrange(); }, { passive: true });
 addEventListener('resize', rearrange);
 dark.addEventListener('change', () => show(shown));
 
@@ -362,7 +388,7 @@ function closeAnswer() {
   current = null;
   scrollTo({ top: back, behavior: 'instant' });
   show('dot'); arrange();
-  input.focus({ preventScroll: true });
+  if (!small()) input.focus({ preventScroll: true });
 }
 $('#done').addEventListener('click', closeAnswer);
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && asking) closeAnswer(); });
@@ -422,7 +448,8 @@ async function ask(question) {
   $('#f').placeholder = shown === 'quiet' ? 'Ask something else' : 'And then?';
   $('#engine').hidden = shown === 'quiet';
   turn.scrollIntoView({ block: turns.length > 1 ? 'start' : 'nearest', behavior: calm ? 'auto' : 'smooth' });
-  $('#f').focus({ preventScroll: true });
+  if (small()) { const h = $('h2', turn); h.tabIndex = -1; h.focus({ preventScroll: true }); } // puts the keyboard away, so you can read
+  else $('#f').focus({ preventScroll: true });
   status.textContent = 'Finding the answer';
 
   const sourcesFrom = (pages) => {

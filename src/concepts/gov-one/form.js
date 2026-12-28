@@ -10,7 +10,7 @@ export const FORMS = ['dot', 'umbrella', 'rings', 'briefcase', 'duck', 'teacup',
 const FRAG = `
 precision highp float;
 uniform vec2 R, POS, TURN;
-uniform float T, SC, M, NIGHT;
+uniform float T, SC, M, NIGHT, FLAT;
 uniform int A, B;
 uniform vec3 BG, OB;
 
@@ -282,7 +282,7 @@ float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fr
 void main(){
   vec2 uv=(gl_FragCoord.xy-POS*R)/(min(R.x*1.25,R.y)*SC);
   float far=length((gl_FragCoord.xy/R-vec2(.5,.62))*vec2(R.x/R.y,1.)*.8);
-  vec3 bg=BG*mix(1.045,.93,smoothstep(0.,1.1,far));
+  vec3 bg=BG*mix(mix(1.045,.93,smoothstep(0.,1.1,far)),1.,FLAT);
   vec3 col=bg;
   if(abs(uv.x)<3.4&&uv.y<1.6&&uv.y>-2.9){
     float e=.30; vec3 ro=vec3(0.,sin(e),cos(e))*7.5;
@@ -319,10 +319,13 @@ void main(){
       }
     }
   }
+  vec2 q=gl_FragCoord.xy; float edge=min(min(q.x,R.x-q.x),min(q.y,R.y-q.y))/R.y;
+  col=mix(bg,col,mix(1.,smoothstep(0.,.13,edge),FLAT)); // on a phone it melts into the page
   col=col/(1.+.10*col); col*=1.10;
   col=pow(clamp(col,0.,1.),vec3(1./2.2));
   col+=(hash(gl_FragCoord.xy)-.5)/170.;
-  gl_FragColor=vec4(col,1.);
+  float al=mix(1.,smoothstep(0.,.13,q.y/R.y),FLAT);
+  gl_FragColor=vec4(clamp(col,0.,1.)*al,al);
 }`;
 
 // OKLCH to linear sRGB, so every room has the same lightness whatever its hue.
@@ -338,8 +341,8 @@ export function oklch(L, C, h) {
   ].map((v) => Math.max(0, Math.min(1, v)));
 }
 
-export function createForm(canvas, { calm = false } = {}) {
-  const gl = canvas.getContext('webgl', { antialias: false, alpha: false, powerPreference: 'high-performance' });
+export function createForm(canvas, { calm = false, onColour = () => {} } = {}) {
+  const gl = canvas.getContext('webgl', { antialias: false, alpha: true, premultipliedAlpha: true, powerPreference: 'high-performance' });
   if (!gl) return null;
   const compile = (type, src) => {
     const s = gl.createShader(type);
@@ -359,18 +362,28 @@ export function createForm(canvas, { calm = false } = {}) {
   gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
   const at = gl.getAttribLocation(prog, 'a');
   gl.enableVertexAttribArray(at); gl.vertexAttribPointer(at, 2, gl.FLOAT, false, 0, 0);
-  const u = Object.fromEntries(['R', 'POS', 'TURN', 'T', 'SC', 'M', 'NIGHT', 'A', 'B', 'BG', 'OB'].map((n) => [n, gl.getUniformLocation(prog, n)]));
+  const u = Object.fromEntries(['R', 'POS', 'TURN', 'T', 'SC', 'M', 'NIGHT', 'FLAT', 'A', 'B', 'BG', 'OB'].map((n) => [n, gl.getUniformLocation(prog, n)]));
 
   const now = { x: 0.5, y: 0.6, size: 0.2, bg: [0.8, 0.8, 0.8], ob: [0.8, 0.8, 0.8], night: 0 };
   const goal = structuredClone(now);
   let hush = false, a = 0, b = 0, m = 1, want = 0, clock = 0, last = 0, lift = 0, first = true;
   let faceYaw = -0.5, facePitch = 0, yaw = -0.5, pitch = 0, spin = 0, spinY = 0, leanX = 0, leanY = 0;
   let quality = 1, slow = 0, fast = 0;
+  let flat = false, seen = true, scrolled = -1e4, odd = false, colour = '';
 
   function resize() {
     const scale = Math.min(Math.max(devicePixelRatio || 1, 1.6), 2) * quality;
-    canvas.width = Math.max(1, Math.round(canvas.clientWidth * scale));
-    canvas.height = Math.max(1, Math.round(canvas.clientHeight * scale));
+    const w = Math.max(1, Math.round(canvas.clientWidth * scale)), h = Math.max(1, Math.round(canvas.clientHeight * scale));
+    if (w === canvas.width && h === canvas.height) return false;
+    canvas.width = w; canvas.height = h;
+    return true;
+  }
+  // Changing the size wipes the picture, so always redraw before it is shown.
+  const refit = () => { if (resize()) draw(); };
+  // The page behind takes exactly the colour the shader gives an empty room.
+  function tellColour() {
+    const css = `rgb(${now.bg.map((v) => Math.round(255 * Math.min(1, (v / (1 + 0.1 * v)) * 1.1) ** (1 / 2.2))).join(' ')})`;
+    if (css !== colour) { colour = css; onColour(css); }
   }
   const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2);
   function frame(t) {
@@ -380,10 +393,15 @@ export function createForm(canvas, { calm = false } = {}) {
     // Give up a little sharpness before giving up smoothness.
     if (raw > 0.024) slow++; else if (raw < 0.0185) fast++;
     if (slow + fast > 50) {
-      if (slow > 28 && quality > 0.45) { quality *= 0.82; resize(); }
+      if (slow > 28 && quality > (flat ? 0.75 : 0.45)) { quality *= 0.82; resize(); }
       slow = fast = 0;
     }
     step(dt);
+    tellColour();
+    if (!seen) return;
+    // While a finger is scrolling, leave the phone time to scroll.
+    odd = !odd;
+    if (flat && odd && t - scrolled < 150) return;
     draw();
   }
   function step(dt) {
@@ -411,12 +429,13 @@ export function createForm(canvas, { calm = false } = {}) {
     gl.uniform2f(u.R, canvas.width, canvas.height);
     gl.uniform2f(u.POS, now.x, y);
     gl.uniform2f(u.TURN, yaw + leanX, pitch + facePitch + leanY);
-    gl.uniform1f(u.T, clock); gl.uniform1f(u.SC, now.size); gl.uniform1f(u.M, m >= 1 ? 1 : ease(m)); gl.uniform1f(u.NIGHT, now.night);
+    gl.uniform1f(u.T, clock); gl.uniform1f(u.SC, now.size); gl.uniform1f(u.M, m >= 1 ? 1 : ease(m)); gl.uniform1f(u.NIGHT, now.night); gl.uniform1f(u.FLAT, flat ? 1 : 0);
     gl.uniform1i(u.A, a); gl.uniform1i(u.B, b);
     gl.uniform3fv(u.BG, now.bg); gl.uniform3fv(u.OB, now.ob);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   }
-  new ResizeObserver(resize).observe(canvas);
+  new ResizeObserver(refit).observe(canvas);
+  new IntersectionObserver((all) => { seen = all.at(-1).isIntersecting; }).observe(canvas);
   resize();
   requestAnimationFrame(frame);
 
@@ -426,6 +445,9 @@ export function createForm(canvas, { calm = false } = {}) {
     room(bg, ob, night) { goal.bg = bg; goal.ob = ob; goal.night = night ? 1 : 0; },
     still(on) { hush = on; },
     lift(v) { lift = v; },
+    flat(on) { flat = on; },
+    moved() { seen = true; resize(); draw(); },
+    scrolling() { scrolled = performance.now(); },
     lean(x, y) { leanX += (x * 0.28 - leanX) * 0.2; leanY += (y * 0.12 - leanY) * 0.2; },
     push(dx, dy) { yaw += dx; spin = dx * 24; pitch += dy; spinY = dy * 12; },
     advance(seconds) { for (let i = 0; i < seconds * 30; i++) step(1 / 30); draw(); },
