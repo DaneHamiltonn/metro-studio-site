@@ -82,8 +82,9 @@ body {
   line-height: 1.5;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  overflow-x: hidden;
+  overflow-x: clip; /* not hidden: that stops the menu bar sticking while the menu is open */
 }
+html { overflow-x: hidden; }
 img { max-width: 100%; height: auto; display: block; }
 a { color: inherit; }
 p { margin: 0 0 1em; }
@@ -121,12 +122,15 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -0.025em; line-hei
   border-bottom: 1px solid transparent;
 }
 .nav:has(.has-menu:hover), .nav:has(.has-menu:focus-within) { background: var(--bg) !important; }
-.nav.scrolled {
+.nav.scrolled { border-bottom-color: var(--line); }
+/* The blur sits on its own layer. On .nav itself it would trap the full-screen mobile menu inside the bar. */
+.nav::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; opacity: 0; transition: opacity .3s; pointer-events: none;
   background: color-mix(in srgb, var(--bg) 78%, transparent);
   -webkit-backdrop-filter: saturate(180%) blur(20px);
   backdrop-filter: saturate(180%) blur(20px);
-  border-bottom-color: var(--line);
 }
+.nav.scrolled::before { opacity: 1; }
 .nav > .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-weight: 600; font-size: 18px; letter-spacing: -0.02em; color: inherit; }
 .nav-links > ul { display: flex; align-items: center; gap: 6px; list-style: none; margin: 0; padding: 0; }
@@ -246,19 +250,38 @@ section { position: relative; }
 
 /* ---------- Phones ---------- */
 .phone {
-  position: relative; width: 100%; max-width: 300px; aspect-ratio: 460 / 1000;
-  border-radius: 15% / 7%; padding: 3.2%;
-  background: #1c1c1e;
-  box-shadow: 0 0 0 1.5px #3a3a3c inset, 0 40px 80px -30px rgba(0,0,0,.45), 0 18px 36px -18px rgba(0,0,0,.35);
+  /* Everything is a share of the phone's own size, so the frame looks the same at any width. */
+  position: relative; display: block; width: 100%; max-width: 300px; aspect-ratio: 460 / 965;
+  border-radius: 15% / 7.15%;
+  background: #0b0b0c; text-decoration: none;
+  box-shadow: 0 0 0 1.5px #48484a inset, 0 0 0 .5px rgba(255,255,255,.12), 0 40px 80px -30px rgba(0,0,0,.45), 0 18px 36px -18px rgba(0,0,0,.35);
 }
 .phone { container-type: inline-size; }
-.phone > img, .phone > .screen { width: 100%; height: 100%; border-radius: 12.4% / 5.8%; object-fit: cover; overflow: hidden; }
-.phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 3vw, 40px); }
+.phone > img, .phone > .screen { position: absolute; left: 3.2%; top: 1.525%; width: 93.6%; height: 96.95%; border-radius: 12.6% / 5.8%; object-fit: cover; object-position: top; overflow: hidden; }
+/* A website on a phone: a status bar in the site's own colour, then the page. */
+.site-screen { background: var(--bar, #111); }
+.status { position: relative; display: flex; justify-content: space-between; align-items: center; height: 14cqw; padding: 1cqw 8cqw 0 11cqw; color: var(--bar-ink, #fff); font-size: 4.4cqw; font-weight: 600; letter-spacing: -.01em; }
+.status::before { content: ""; position: absolute; left: 50%; top: 3.4cqw; width: 28cqw; height: 8.2cqw; transform: translateX(-50%); border-radius: 99px; background: #000; }
+.status i { width: 6cqw; height: 2.9cqw; border-radius: .9cqw; background: currentColor; }
+.site-screen > img { width: 100%; }
+.phones { display: flex; justify-content: center; align-items: flex-end; gap: clamp(12px, 3vw, 40px); padding-bottom: 100px; /* room for the lower phones and their shadows */ }
 .phones .phone:nth-child(1), .phones .phone:nth-child(3) { max-width: 250px; transform: translateY(40px); }
 .phones .phone:nth-child(2) { z-index: 2; }
 @media (max-width: 640px) {
-  .phones .phone:nth-child(1), .phones .phone:nth-child(3) { display: none; }
-  .phones .phone:nth-child(2) { max-width: 260px; }
+  .phones:not(.selection) .phone:nth-child(1), .phones:not(.selection) .phone:nth-child(3) { display: none; }
+  .phones:not(.selection) .phone:nth-child(2) { max-width: 260px; }
+}
+/* Home page: a selection of apps and client sites. Phones swipe through them. */
+.phones.selection { align-items: flex-start; gap: clamp(16px, 2.4vw, 32px); padding-bottom: 110px; }
+.phones.selection .phone { flex: 1 1 0; min-width: 0; max-width: 262px; transition: translate .4s cubic-bezier(.2,.8,.2,1); }
+.phones.selection .phone:nth-child(odd) { transform: translateY(44px); }
+.phones.selection .phone:nth-child(even) { transform: none; }
+.phones.selection .phone:hover { translate: 0 -6px; }
+@media (max-width: 760px) {
+  .phones.selection { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 calc(var(--gutter) * -1); padding: 4px calc(50vw - 115px) 70px; }
+  .phones.selection::-webkit-scrollbar { display: none; }
+  .phones.selection .phone { flex: 0 0 230px; scroll-snap-align: center; }
+  .phones.selection .phone:nth-child(odd) { transform: none; }
 }
 
 /* ---------- Grids & cards ---------- */
@@ -424,6 +447,7 @@ section { position: relative; }
   background: linear-gradient(180deg, #3b95f2 0%, #8fd0ff 55%, #cfeaff 100%);
   color: #04223f; font-size: 4.7cqw; line-height: 1.3; text-align: left;
 }
+.mwl-screen .status { position: absolute; left: 0; right: 0; top: 0; }
 .mwl-screen .loc { font-weight: 700; font-size: 1.9em; letter-spacing: -0.02em; color: #fff; }
 .mwl-screen .sub { color: rgba(255,255,255,.85); margin-top: -6px; }
 .mwl-screen .glass { background: rgba(255,255,255,.55); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); border: .8px solid rgba(255,255,255,.6); border-radius: 6cqw; padding: 3.6cqw 4.2cqw; box-shadow: 0 8px 16px -8px rgba(0,0,0,.15); }
@@ -527,7 +551,7 @@ section { position: relative; }
 .project-stage { margin-top: clamp(48px, 7vw, 88px); }
 .project-stage .stage { position: relative; border-radius: var(--radius-xl); background: radial-gradient(90% 80% at 80% 0%, rgba(255,255,255,.18), transparent 60%), var(--pc); padding: clamp(24px, 6vw, 80px) clamp(24px, 6vw, 80px) 0; overflow: hidden; }
 .project-stage .browser.large { border-bottom-left-radius: 0; border-bottom-right-radius: 0; max-width: 1000px; }
-.stage-phone { position: absolute; right: clamp(16px, 5vw, 72px); bottom: clamp(16px, 4vw, 48px); width: clamp(120px, 20vw, 240px); max-width: none; padding: clamp(4px, .65vw, 8px); }
+.stage-phone { position: absolute; right: clamp(16px, 5vw, 72px); bottom: clamp(16px, 4vw, 48px); width: clamp(120px, 20vw, 240px); max-width: none; }
 .stage-phone > img { object-position: top; }
 @media (max-width: 640px) { .stage-phone { display: none; } }
 .project-cols { display: grid; grid-template-columns: 1fr 340px; gap: clamp(32px, 6vw, 96px); align-items: start; }
@@ -598,6 +622,7 @@ section { position: relative; }
 .app-icons img { width: 88px; }
 .app-icons.big img { width: clamp(110px, 14vw, 150px); }
 
+body:has(.nav.open) .cookie-choice { display: none; }
 /* Analytics choice: both answers look the same on purpose. */
 .cookie-choice { position: fixed; z-index: 90; left: 16px; bottom: 16px; max-width: min(400px, calc(100vw - 32px)); padding: 18px 20px; border-radius: 20px; background: var(--card); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 20px 50px -20px rgba(0, 0, 0, .45); font-size: 15px; line-height: 1.45; }
 .cookie-choice[hidden] { display: none; }
