@@ -60,11 +60,15 @@ When a page is shared on WhatsApp, iMessage, LinkedIn and so on, it shows a pict
 - `/sitemap.xml` and `/llms.txt` update themselves.
 - To prove ownership to Google Search Console, put its code in `google_verification` in `src/_data/site.json`.
 
+## Google Analytics
+
+The ID is `analytics_id` in `src/_data/site.json`; empty it to switch analytics off everywhere. Visitors are asked first, and nothing loads from Google unless they say yes (`src/assets/js/analytics.js`). The concepts and the CMS don't use it. Don't add Google Tag Manager: it can put any code on the site, and the CMS sign-in shares this address. If you change what is collected, update `src/privacy.njk` too.
+
 ## Keeping it safe
 
 The editor's code comes from this site, at the version fixed in `package.json`, so nobody else can change it. To update it: `npm install -D -E @sveltia/cms@<version>`, change the version number in `src/admin/index.html` too, test `/admin`, then publish. Sign in with a fine-grained GitHub token that covers this repository only.
 
-- Every page has a Content Security Policy, so only this site's own files can run. If you add something from another website (a video, a font, analytics), it stays blocked until you allow it in `src/_includes/layouts/base.njk`.
+- Every page has a Content Security Policy, so only this site's own files, and Google Analytics, can run. If you add something from another website (a video, a font, analytics), it stays blocked until you allow it in `src/_includes/layouts/base.njk`.
 - The publishing steps in `.github/workflows/pages.yml` are fixed to exact versions. Dependabot suggests updates each week.
 - Commit with GitHub's private address (`…@users.noreply.github.com`), never a personal one. This repository is public.
 - `tools/privacy-check.mjs` looks for private email addresses, computer names, folder paths and hidden details in photos. It runs before every publish, and on the studio's Mac before anything is sent to GitHub. It can't read words inside a picture, so check screenshots for real names yourself.

@@ -2,8 +2,9 @@
 <html lang="en-GB">
 <head>
 <meta charset="utf-8">
-{# Only this site's own files may load, so injected code can't run or reach the CMS sign-in, which shares this address. #}
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; form-action 'none'; base-uri 'none'">
+{# Only this site's own files may load, so injected code can't run or reach the CMS sign-in, which shares this address.
+   The one exception is Google Analytics: its script at /gtag/js only, not Tag Manager, which could add any code. #}
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'{% if site.analytics_id %} https://www.googletagmanager.com/gtag/js{% endif %}; style-src 'self' 'unsafe-inline'; img-src 'self' data:{% if site.analytics_id %} https://*.google-analytics.com https://www.googletagmanager.com; connect-src https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com{% endif %}; font-src 'self'; form-action 'none'; base-uri 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 {%- if title and not homepage %}{% set fullTitle = (search_title or title) + " — Metro Studio" %}{% else %}{% set fullTitle = "Metro Studio — Design studio in Newcastle upon Tyne" %}{% endif %}
@@ -39,6 +40,8 @@
 </main>
 
 {% include "partials/footer.njk" %}
+{% if site.analytics_id %}{% include "partials/cookie-choice.njk" %}
+<script src="/assets/js/analytics.js" data-id="{{ site.analytics_id }}"></script>{% endif %}
 <script src="/assets/js/site.js" defer></script>
 </body>
 </html>

@@ -10,7 +10,7 @@
         <div><h4>Projects</h4><ul><li><a href="/projects/">All projects</a></li>{% for p in collections.projects | head(4) %}<li><a href="{{ p.url }}">{{ p.data.title }}</a></li>{% endfor %}</ul></div>
         <div><h4>Apps</h4><ul><li><a href="/apps/">All apps</a></li>{% for a in apps %}<li><a href="{{ a.url }}">{{ a.name }}</a></li>{% endfor %}</ul></div>
         <div><h4>Services</h4><ul>{% for s in serviceList %}<li><a href="/services/{{ s.slug }}/">{{ s.name }}</a></li>{% endfor %}</ul></div>
-        <div><h4>About</h4><ul><li><a href="/about/">Company</a></li><li><a href="/about/skills/">Skills</a></li><li><a href="/about/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li></ul></div>
+        <div><h4>About</h4><ul><li><a href="/about/">Company</a></li><li><a href="/about/skills/">Skills</a></li><li><a href="/about/contact/">Contact</a></li><li><a href="/privacy/">Privacy</a></li>{% if site.analytics_id %}<li><button class="link-button" type="button" data-cookie-settings hidden>Cookie settings</button></li>{% endif %}</ul></div>
       </div>
     </div>
     <div class="legal"><span>© {% year %} Metro Studio. All rights reserved.</span><span>Made in Newcastle.</span></div>
