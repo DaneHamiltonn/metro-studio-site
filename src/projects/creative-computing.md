@@ -47,3 +47,7 @@ The palette is deliberately small. Black and white do most of the work, cyan is 
 ## Handing it over
 
 We applied the brand to business cards, letterheads and presentations, then passed the guidelines on. The company's developers used them to build the brand into its website and other channels.
+
+## Where it is now
+
+Creative has since moved to a new look, and became part of TSG in 2026. The symbol from these guidelines stayed on its website until late 2024.
