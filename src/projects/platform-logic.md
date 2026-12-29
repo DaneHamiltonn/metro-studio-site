@@ -24,7 +24,7 @@ featured: true
 order: 2
 highlights:
   - Two complete identities, from PBI.Services to Platform Logic
-  - A digital brand guide on SharePoint, instead of a PDF
+  - A digital Brand Portal on SharePoint, instead of a PDF
   - Website covering seven products and seven service lines
   - Adverts, social films and training videos
   - PowerPoint templates, banners and event artwork
@@ -34,14 +34,18 @@ gallery:
     caption: Where it started, and what it became.
   - image: /assets/img/projects/platformlogic-sub-brands.jpg
     caption: PBI.Services, with a colour for each part of the business.
-  - image: /assets/img/projects/platformlogic-brand-guide.jpg
-    caption: Artwork from the digital brand guide.
+  - image: /assets/img/projects/platformlogic-portal.jpg
+    caption: The Brand Portal on SharePoint, open to the whole team.
+  - image: /assets/img/projects/platformlogic-portal-colour.jpg
+    caption: Every colour, with its values and what it is for.
+  - image: /assets/img/projects/platformlogic-portal-writing.jpg
+    caption: It covers how the brand writes, as well as how it looks.
+  - image: /assets/img/projects/platformlogic-illustration.jpg
+    caption: Illustration in the brand colours.
   - image: /assets/img/projects/platformlogic-advert.jpg
     caption: A still from the 30 second advert.
   - image: /assets/img/projects/platformlogic-academy.jpg
     caption: Promoting the Power Platform Academy on LinkedIn.
-  - image: /assets/img/projects/platformlogic-illustration.jpg
-    caption: Illustration in the brand colours.
   - image: /assets/img/projects/platformlogic-stand.jpg
     caption: The brand at full size, as the stand goes up at The Business Show in London.
   - image: /assets/img/projects/platformlogic-artwork.jpg
@@ -60,7 +64,11 @@ Platform Logic is bold and dark, with a ribbon of blue, pink and peach running t
 
 ## A brand guide people actually use
 
-Most brand guidelines are a PDF that's out of date within a year. We built Platform Logic's on SharePoint, where its team already works. Logos, colours, typefaces, spacing rules and templates are all in one place, ready to download. When something changes, everyone has the new version straight away.
+Most brand guidelines are a PDF that nobody can find, and that's out of date soon after it's finished. We built Platform Logic a Brand Portal instead, on SharePoint, where its team already works.
+
+It covers the logo, colours, typefaces, illustration and photography, with clear rules on what each one is for. It also goes further than most, with a full writing guide: tone of voice, grammar, accessibility and inclusive language. Logos, fonts, artwork and the PowerPoint template are all there to download.
+
+When something changes, everyone has the new version straight away.
 
 ## Video, social and training
 
