@@ -47,4 +47,4 @@ A studio needs a website, so there was one. It was made in Serif WebPlus with a 
 
 ## Rebuilding it
 
-We found the original files on an old hard drive, in a folder called "EXTRA SPECIAL FILE!!!". The rebuilt version keeps the layout, the logo and nearly all the words. We corrected the spelling, redrew the floor plan and made it work on a phone. Personal details have been left out.
+We found the original files on an old hard drive, in a folder called "EXTRA SPECIAL FILE!!!". The rebuilt version keeps the layout, the logo and nearly all the words. We corrected the spelling, redrew the floor plan, set the text in Questrial, a free relative of Century Gothic, and made it work on a phone. Personal details have been left out.
