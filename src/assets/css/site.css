@@ -572,6 +572,24 @@ section { position: relative; }
 @media (max-width: 640px) { .gallery { grid-template-columns: 1fr; } }
 
 /* Services */
+/* Webflow and Squarespace on the web design page: a client's colour, with their real site on a phone. */
+.platform { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 210px); gap: clamp(16px, 2.4vw, 32px); min-height: 440px; padding: clamp(28px, 3.4vw, 44px); padding-bottom: 0; border-radius: var(--radius-xl); overflow: hidden; text-decoration: none; color: var(--pc-ink); background: var(--pc); }
+.platform::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(90% 70% at 85% 0%, rgba(255,255,255,.18), transparent 60%); }
+.platform-copy { display: flex; flex-direction: column; align-items: flex-start; padding-bottom: clamp(28px, 3.4vw, 44px); }
+.platform h3 { font-size: clamp(28px, 3vw, 38px); letter-spacing: -0.03em; margin: 0 0 12px; }
+.platform p { margin: 0; font-size: 17px; line-height: 1.45; opacity: .85; }
+.platform ul { align-self: stretch; list-style: none; margin: 22px 0 28px; padding: 0; font-size: 15px; }
+.platform li { padding: 9px 0; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.platform .link-arrow { margin-top: auto; }
+.platform:hover .link-arrow::after { transform: translateX(3px); }
+.platform .phone { align-self: start; width: 100%; max-width: 210px; margin: 12px 0 -60px; transition: translate .5s cubic-bezier(.2,.8,.2,1); }
+.platform:hover .phone { translate: 0 -8px; }
+@media (max-width: 1120px) { .platforms.grid.two { grid-template-columns: 1fr; } }
+@media (max-width: 480px) {
+  .platform { grid-template-columns: 1fr; gap: 0; }
+  .platform .phone { justify-self: center; margin: 0 0 -190px; }
+}
+
 .service-links { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .service-links.light { grid-template-columns: repeat(4, 1fr); }
 .service-link { display: flex; flex-direction: column; gap: 8px; padding: 24px; border-radius: var(--radius-l); text-decoration: none; background: #1c1c1e; color: #f5f5f7; min-height: 200px; transition: transform .3s, background .3s; }

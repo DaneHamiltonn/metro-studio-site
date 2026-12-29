@@ -7,6 +7,8 @@ permalink: "{{ r.from }}"
 redirects:
   - { from: "/enroute/", to: "/apps/enroute/", title: "Enroute — Know your train", description: "Enroute is a premium rail companion for iPhone. Live Activities, honest platform information, friends sharing and a permanent record of every journey." }
   - { from: "/mywashingline/", to: "/apps/mywashingline/", title: "MyWashingLine — Can you get the washing dry today?", description: "MyWashingLine turns local weather forecasts into drying windows for your laundry. For iPhone and iPad." }
+  - { from: "/services/webflow/", to: "/services/web-design/webflow/", title: "Webflow designer in Newcastle upon Tyne — Metro Studio", description: "Webflow design and development by Metro Studio in Newcastle upon Tyne." }
+  - { from: "/services/squarespace/", to: "/services/web-design/squarespace/", title: "Squarespace designer in Newcastle upon Tyne — Metro Studio", description: "Squarespace design by Metro Studio in Newcastle upon Tyne." }
 eleventyExcludeFromCollections: true
 ---
 <!doctype html><html lang="en-GB"><head><meta charset="utf-8"><title>Moved</title><meta name="robots" content="noindex"><link rel="canonical" href="{{ site.url }}{{ r.to }}">{% share { url: r.to, title: r.title, description: r.description, card: shareCards[r.to] } %}<meta http-equiv="refresh" content="0; url={{ r.to }}"></head><body><a href="{{ r.to }}">This page has moved.</a></body></html>

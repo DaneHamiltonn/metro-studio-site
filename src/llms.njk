@@ -10,8 +10,8 @@ eleventyExcludeFromCollections: true
 {% for s in serviceList %}
 - [{{ s.name }}]({{ site.url }}/services/{{ s.slug }}/): {{ s.blurb | safe }}
 {%- endfor %}
-- [Webflow design]({{ site.url }}/services/webflow/): Custom Webflow websites and online shops.
-- [Squarespace design]({{ site.url }}/services/squarespace/): Squarespace websites and shops you can run from your phone.
+- [Webflow design]({{ site.url }}/services/web-design/webflow/): Custom Webflow websites and online shops.
+- [Squarespace design]({{ site.url }}/services/web-design/squarespace/): Squarespace websites and shops you can run from your phone.
 
 ## Projects
 {% for p in collections.projects %}
