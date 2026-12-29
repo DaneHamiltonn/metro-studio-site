@@ -3,7 +3,7 @@ title: Anglesey Reinforcements
 client: Anglesey Reinforcements
 sector: Steel fixing
 headline: The family firm we learned on.
-summary: A brand and website for a family-run steel-fixing contractor in Newcastle, founded in 1978. It belonged to our founder's granda, and it's where a lot of what we know began.
+summary: A brand and website for a family-run steel-fixing contractor in Newcastle, founded in 1978. It belonged to our founder's grandfather, and it's where a lot of what we know began.
 year_start: 2013
 year_end: '2020'
 status: Completed
@@ -43,7 +43,7 @@ order: 12
 
 Anglesey Reinforcements fixed the steel that goes inside concrete. You never see it once a building is finished, but nothing stands up without it. The firm was founded in 1978 and its work included St James's Park and Saltwell Towers.
 
-It was also run by our founder's granda, who was happy to hand over the computer and see what happened.
+It was also run by our founder's grandfather, who was happy to hand over the computer and see what happened.
 
 ## What we did
 
