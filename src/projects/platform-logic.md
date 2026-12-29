@@ -1,9 +1,9 @@
 ---
 title: Platform Logic
 client: Platform Logic
-sector: Microsoft Dynamics 365 partner
-headline: A connected brand for a connected powerhouse.
-summary: Brand design, content and web development for a Microsoft Registered Partner in Cramlington, with an ongoing partnership that gives an agile business quick-turnaround support.
+sector: Microsoft Power Platform partner
+headline: Two brands. One long partnership.
+summary: We designed PBI.Services, a Power BI specialist, then the brand it grew into. Platform Logic now has an identity, a website, a digital brand guide, video and social media, all from one studio.
 year_start: 2023
 year_end: Present
 status: Ongoing
@@ -12,6 +12,8 @@ platform: Custom website
 services:
   - Brand design
   - Web design
+  - Graphic design
+  - Video
   - Content
   - Brand management
 cover: /assets/img/projects/platformlogic-desktop.jpg
@@ -21,20 +23,49 @@ accent_text: "#ffffff"
 featured: true
 order: 2
 highlights:
-  - Brand design for a Microsoft Dynamics 365 and Power Platform partner
+  - Two complete identities, from PBI.Services to Platform Logic
+  - A digital brand guide on SharePoint, instead of a PDF
   - Website covering seven products and seven service lines
-  - Content managed and kept current as the offer evolves
-  - Quick-turnaround support for new courses, campaigns and pages
+  - Adverts, social films and training videos
+  - PowerPoint templates, banners and event artwork
+  - Quick turnarounds, whenever they're needed
+gallery:
+  - image: /assets/img/projects/platformlogic-evolution.jpg
+    caption: Where it started, and what it became.
+  - image: /assets/img/projects/platformlogic-sub-brands.jpg
+    caption: PBI.Services, with a colour for each part of the business.
+  - image: /assets/img/projects/platformlogic-brand-guide.jpg
+    caption: Artwork from the digital brand guide.
+  - image: /assets/img/projects/platformlogic-advert.jpg
+    caption: A still from the 30 second advert.
+  - image: /assets/img/projects/platformlogic-academy.jpg
+    caption: Promoting the Power Platform Academy on LinkedIn.
+  - image: /assets/img/projects/platformlogic-illustration.jpg
+    caption: Illustration in the brand colours.
+  - image: /assets/img/projects/platformlogic-stand.jpg
+    caption: The brand at full size, as the stand goes up at The Business Show in London.
+  - image: /assets/img/projects/platformlogic-artwork.jpg
+    caption: Even the Christmas party had to look the part.
 ---
 
-## The brief
+## Where it started
 
-Platform Logic implements, optimises and manages Microsoft Dynamics 365 and the Power Platform. Its work runs from diagnosis and rapid builds to recruitment, managed services and training. It's a fast-moving business, so it needed a brand and website that could move just as fast.
+We first worked with the team when they were PBI.Services, a specialist in one thing: Microsoft Power BI. We designed that brand too. A yellow burst of fine lines, like a chart going all the way round, with a colour of its own for training, support and tenant management.
 
-## What we did
+## A bigger idea
 
-We designed a bold, dark identity with an electric gradient that nods to data, connection and the Microsoft ecosystem without copying it. On the website, a complicated offer becomes easy to navigate: products such as Dynamics 365, Power BI and Copilot sit alongside services from Platform Diagnose to Platform Academy, each with its own page.
+Then the business joined forces with another founder and took on the whole Microsoft Power Platform. The old name only described part of the job, so it needed a new brand with room to grow.
 
-## An agile partnership
+Platform Logic is bold and dark, with a ribbon of blue, pink and peach running through it. The ribbon suggests data and connection without borrowing Microsoft's own look, and it moves just as well as it prints. The website turns a complicated offer into something easy to find your way around, with a page for each product and service.
 
-Platform Logic doesn't stand still, so neither do we. We manage the site's content and turn new pages, training courses and campaigns around quickly. A new two-day Copilot course, for example, can go from idea to live promotion without waiting weeks.
+## A brand guide people actually use
+
+Most brand guidelines are a PDF that's out of date within a year. We built Platform Logic's on SharePoint, where its team already works. Logos, colours, typefaces, spacing rules and templates are all in one place, ready to download. When something changes, everyone has the new version straight away.
+
+## Video, social and training
+
+The partnership goes well beyond the logo. We make adverts and short films for social media, along with the banners and posts around them. We've also edited in-depth training videos for the Power Platform Academy, turning hours of recorded sessions into a clear, finished course.
+
+## Always on
+
+Platform Logic moves quickly, and often needs things at short notice. New pages, courses, campaigns and event artwork are turned around fast, sometimes outside office hours. Because one studio looks after all of it, everything still looks like it came from the same place.

@@ -44,6 +44,7 @@ layout: layouts/base.njk
       <div class="project-cols">
         <div class="prose case">
           {{ content | safe }}
+          {% if quote and quote_name %}<figure class="client-quote"><blockquote><p>{{ quote }}</p></blockquote><figcaption><b>{{ quote_name }}</b>{% if quote_role %}<span>{{ quote_role }}</span>{% endif %}</figcaption></figure>{% endif %}
         </div>
         {% if highlights %}
         <aside class="highlights reveal">

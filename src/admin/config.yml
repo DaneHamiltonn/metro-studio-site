@@ -100,6 +100,9 @@ collections:
         fields:
           - { name: image, label: Image, widget: image }
           - { name: caption, label: Caption, widget: string, required: false }
+      - { name: quote, label: Client quote, widget: text, required: false, hint: "Only words the client has approved. Leave out the quotation marks." }
+      - { name: quote_name, label: Quote from, widget: string, required: false, hint: "The quote stays hidden until this is filled in." }
+      - { name: quote_role, label: Their role, widget: string, required: false }
       - { name: featured, label: Featured, widget: boolean, default: false, required: false }
       - { name: show_in_menu, label: Show in top menu, widget: boolean, default: true, required: false, hint: "Off keeps the project on the Projects page but out of the menu at the top and the links at the bottom of every page." }
       - { name: order, label: Order, widget: number, value_type: int, default: 10, hint: "1 shows first." }

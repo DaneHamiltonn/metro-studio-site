@@ -20,6 +20,9 @@ cover: /assets/img/projects/iga-desktop.jpg
 mobile: /assets/img/projects/iga-mobile.jpg
 accent: "#8e1b2e"
 accent_text: "#ffffff"
+quote: "We're really happy with the continuing partnership with Metro. One yearly payment covers everything we need to support our digital site, it fits our budget, and we plan to carry on for a long time. Quis Separabit."
+quote_name: David Ellis
+quote_role: Events Manager, Irish Guards Association North of England Branch
 featured: true
 order: 1
 highlights:
@@ -27,7 +30,7 @@ highlights:
   - Website designed, written and built from scratch
   - Annual dinner ordering and payment moved online
   - Membership, events, news, welfare and archive in one place
-  - Continuous web, brand and content management since 2018
+  - Web, brand and content management since 2018, for one yearly payment
 ---
 
 ## The brief
@@ -46,4 +49,4 @@ The annual dinner is the highlight of the branch's year. Ordering used to be han
 
 ## Ongoing
 
-Since 2018 we've managed the website and brand day to day. We handle content updates, event listings, marketing and new features as the branch's needs change.
+Since 2018 we've managed the website and brand day to day. One yearly payment covers all of it: content updates, event listings, marketing and new features as the branch's needs change. For a membership association, that means a budget they can plan around and one place to go for everything digital.
