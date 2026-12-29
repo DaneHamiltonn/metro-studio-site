@@ -11,11 +11,11 @@ templateEngineOverride: njk
   <div class="wrap">
     <span class="eyebrow reveal">Projects</span>
     <h1 class="display reveal d1" style="max-width: 14ch;">Work that keeps <span class="grad-text">working.</span></h1>
-    <p class="lede reveal d2">Most of our clients have been with us for years. We design the brand, build the website, then stay on to keep it all sharp as the business grows.</p>
+    <p class="lede reveal d2">Some of our clients have been with us for years. We design the brand, build the website, then stay on to keep it all sharp as the business grows.</p>
     <div class="stat-row reveal d3">
       <div><b>{{ collections.projects.length }}</b><span>Featured projects</span></div>
       <div><b>{{ collections.projects | withStatus("Ongoing") | length }}</b><span>Ongoing partnerships</span></div>
-      <div><b>{{ collections.projects | withService("Brand design") | length }}</b><span>Brands designed or refreshed</span></div>
+      <div><b>{{ (collections.projects | withService("Brand design") | length) - (collections.projects | withService("Brand design") | withStatus("Concept") | length) }}</b><span>Brands designed or refreshed</span></div>
     </div>
   </div>
 </section>
