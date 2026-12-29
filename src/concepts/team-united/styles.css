@@ -1,0 +1,65 @@
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0}
+img,svg{display:block;max-width:100%}
+img{height:auto}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:8px;z-index:9;padding:8px 14px;background:#fff;color:#111}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.rebuilt{padding:10px 20px;background:#0b0b0c;color:#f5f5f7;font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;text-align:center}
+.rebuilt p{margin:0;max-width:none}
+.rebuilt a{color:inherit;white-space:nowrap}
+nav ul{display:flex;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.type{margin:0}
+.type svg{height:auto;max-width:100%;fill:currentColor;overflow:visible}
+:root{--green:#3f8f1c}
+body{background:#fff;color:#3e3e3e;font:300 19px/1.55 "Segoe UI","Segoe WP",-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:clamp(16px,4vw,48px);padding:8px clamp(16px,3vw,40px);background:#efefef}
+.home img{width:76px}
+nav ul{gap:2px clamp(16px,3vw,40px)}
+nav a{display:block;padding:8px 0;color:#262626;font-size:16px;font-weight:400;text-decoration:none;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--green)}
+.hero{width:min(1500px,100% - clamp(16px,3vw,40px)*2);margin:clamp(16px,3vw,40px) auto 0;height:clamp(230px,48vw,680px);object-fit:cover}
+.centre{width:min(760px,100% - 40px);margin:0 auto;padding:clamp(40px,6vw,80px) 0;text-align:center}
+.centre.wide{width:min(1240px,100% - 40px)}
+.centre>p{max-width:40em;margin:18px auto}
+.type{color:var(--green)}
+.type svg{width:auto;height:clamp(42px,5vw,62px);margin:auto}
+.more{display:inline-block;padding:10px 0;color:#595959;font-size:14px;font-weight:400;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.more::after{content:" >"}
+.more:hover{color:var(--green)}
+hr{width:min(1500px,100% - 40px);height:1px;margin:0 auto;border:0;background:#cfcfcf}
+h3{margin:14px 0 6px;font-size:22px;font-weight:400;line-height:1.25}
+.four{display:grid;grid-template-columns:repeat(4,1fr);gap:36px;margin-top:44px}
+.four p,.team p{margin:0 0 8px;font-size:17px}
+.ico{width:64px;margin:auto;fill:none;stroke:var(--green);stroke-width:1.6;stroke-linejoin:round;stroke-linecap:round}
+.team{display:grid;grid-template-columns:repeat(3,1fr);gap:48px 40px;list-style:none;margin:44px 0 0;padding:0}
+.disc{display:grid;place-items:center;width:150px;height:150px;margin:auto;border-radius:50%;background:linear-gradient(90deg,#b8d434,#3cab3a)}
+.disc .ico{stroke:#0d3308}
+.cars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;list-style:none;margin:36px 0 0;padding:0}
+.cars img{aspect-ratio:16/9;width:100%;object-fit:cover;margin-bottom:10px}
+.cars b{font-weight:400}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:48px 0 0}
+.facts div{display:flex;flex-direction:column-reverse}
+.facts dd{margin:0;color:var(--green);font-size:clamp(40px,5vw,64px);font-weight:300;line-height:1.1}
+.facts dt{font-size:16px}
+.partners{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;list-style:none;margin:40px 0 24px;padding:0}
+.partners li{display:grid;place-items:center;min-height:130px;padding:16px;background:#f3f3f3;font-size:21px;line-height:1.25}
+.small{font-size:15px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,6vw,90px);align-items:center;width:min(1160px,100% - 40px);margin:0 auto;padding:clamp(32px,5vw,64px) 0}
+.split .type svg{margin:0}
+.split.flip>div{order:1}
+.split>img{max-height:620px;width:auto;margin:auto}
+.logos{padding:clamp(24px,5vw,70px);background:#f3f3f3}
+.logos img{margin:auto}
+.grid{display:grid;grid-template-columns:1fr 1fr;width:min(1500px,100% - 40px);margin:0 auto}
+.grid img{width:100%;height:clamp(180px,30vw,430px);object-fit:cover}
+footer{margin-top:clamp(40px,6vw,80px);padding:clamp(40px,6vw,72px) 20px;background:linear-gradient(#a5cc3b,#3cab46);color:#0b2a08;text-align:center}
+footer .type{color:#0b2a08}
+footer ul{justify-content:center;margin:20px 0}
+footer nav a{color:#0b2a08}
+footer nav a:hover,footer nav a[aria-current]{border-color:#0b2a08}
+footer p{margin:0;font-size:15px;font-weight:400}
+@media(max-width:860px){.four,.team,.partners{grid-template-columns:1fr 1fr}.split{grid-template-columns:1fr}.split.flip>div{order:0}header{flex-wrap:wrap;position:static;gap:4px 20px}}
+@media(max-width:520px){.four,.team,.cars,.grid{grid-template-columns:1fr}.partners li{min-height:96px;font-size:18px}.facts{grid-template-columns:1fr;gap:28px}nav ul{gap:0 16px}}

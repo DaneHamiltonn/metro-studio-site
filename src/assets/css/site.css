@@ -625,7 +625,47 @@ section { position: relative; }
 @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
 
 /* About & skills */
-.about-mark { width: min(360px, 70%); color: var(--ink); opacity: .9; }
+.about-wall { display: grid; grid-template-columns: 1.5fr 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 16px; height: clamp(440px, 52vw, 640px); margin-top: clamp(48px, 7vw, 88px); }
+.about-wall > * { position: relative; overflow: hidden; border-radius: var(--radius-l); background: var(--bg-alt); }
+.about-wall > * > img { width: 100%; height: 100%; object-fit: cover; transition: transform .8s cubic-bezier(.2,.8,.2,1); }
+.about-wall > a:hover > img { transform: scale(1.03); }
+.about-wall .w-steel { grid-row: 1 / 3; }
+.about-wall .w-badge { background: #1b1c1a; }
+.about-wall .w-badge > img { height: 190%; object-position: 50% 0; }
+.about-wall .w-app { display: grid; justify-content: center; grid-template-columns: 62%; padding-top: 24px; background: linear-gradient(160deg, var(--er-teal), var(--er-deep)); }
+.year { margin: 0 0 14px; font-size: clamp(20px, 2vw, 24px); font-weight: 600; letter-spacing: -0.02em; color: var(--muted); }
+.feature .story-more { max-width: 48ch; }
+@media (min-width: 861px) { .feature.flip > .story-photo, .feature.flip > .marks { order: -1; } }
+.feature .link-arrow { margin-top: 10px; }
+.story-photo { margin: 0; }
+.story-photo img { width: 100%; border-radius: var(--radius-l); }
+.story-photo .browser img { border-radius: 0; }
+.story-photo a.browser { display: block; }
+.learned { margin: 0; }
+.learned div { padding: 20px 0; border-top: 1px solid var(--line); }
+.learned div:last-child { border-bottom: 1px solid var(--line); }
+.learned dt { font-size: 15px; color: var(--muted); }
+.learned dd { margin: 2px 0 0; font-size: clamp(18px, 1.7vw, 21px); font-weight: 600; line-height: 1.35; letter-spacing: -0.015em; }
+.dedication { padding-top: 0; text-align: center; }
+.dedication .lede { max-width: 38ch; margin: 18px auto 0; }
+.story-photo figcaption { margin-top: 12px; font-size: 14px; color: var(--muted); }
+.marks { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.marks > div { display: grid; place-items: center; overflow: hidden; border-radius: var(--radius-l); aspect-ratio: 1; box-shadow: 0 0 0 1px var(--line); }
+.marks .logo { background: #fff; }
+.marks .logo img { width: 74%; }
+.marks .full img { width: 100%; height: 100%; object-fit: cover; }
+.marks .now { color: #0b0b0c; background: #fff; }
+.marks .now .mark-l { width: 60%; }
+.today { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-bottom: 40px; }
+.today a { text-decoration: none; }
+.today img { width: 100%; border-radius: var(--radius-m); margin-bottom: 14px; }
+.today b { display: block; letter-spacing: -0.01em; }
+.today span { font-size: 15px; color: var(--invert-muted); }
+@media (max-width: 760px) {
+  .about-wall { grid-template-columns: 1fr 1fr; grid-template-rows: 1.3fr 1fr 1fr; height: 640px; gap: 12px; }
+  .about-wall .w-steel { grid-row: 1; grid-column: 1 / -1; }
+  .today { grid-template-columns: 1fr; gap: 28px; }
+}
 .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border-radius: var(--radius-l); overflow: hidden; box-shadow: 0 0 0 1px var(--line); }
 .skill { background: var(--card); padding: clamp(24px, 3vw, 40px); }
 .skill h2 { font-size: 26px; letter-spacing: -0.025em; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
