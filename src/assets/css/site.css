@@ -113,6 +113,10 @@ h1, h2, h3, h4 { margin: 0; font-weight: 700; letter-spacing: -0.025em; line-hei
 .grad-text {
   background: linear-gradient(100deg, var(--ink) 20%, var(--muted));
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  /* The colour only paints inside this box, and tight letter spacing lets letters poke out of it.
+     The padding gives every line room at its edges; the margin cancels it so nothing moves. */
+  padding: .1em; margin: 0 -.1em;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
 
 /* ---------- Nav (with dropdown menus) ---------- */
