@@ -3,11 +3,11 @@ layout: layouts/base.njk
 ---
 <section class="hero">
   <div class="wrap">
-    <a class="back reveal" href="/services/">All services</a>
+    <a class="back reveal" href="{{ parent.url if parent else '/services/' }}">{{ parent.name if parent else "All services" }}</a>
     <span class="eyebrow reveal">{{ title }} in {{ site.location }}</span>
     <h1 class="display reveal d1" style="max-width: 14ch;">{{ headline | safe }}</h1>
     <p class="lede reveal d2">{{ intro }}</p>
-    <div class="actions reveal d3"><a class="btn large" href="mailto:{{ site.email }}?subject={{ title | urlencode }}%20enquiry">Talk to us about {{ title | lower }}</a></div>
+    <div class="actions reveal d3"><a class="btn large" href="mailto:{{ site.email }}?subject={{ title | urlencode }}%20enquiry">Talk to us about {{ enquiry or (title | lower) }}</a></div>
   </div>
 </section>
 
@@ -37,11 +37,24 @@ layout: layouts/base.njk
 
 {{ content | safe }}
 
-{%- set related = collections.projects | withService(title) -%}
+{% if questions %}
+<section class="section" style="padding-bottom: 0;">
+  <div class="wrap">
+    <div class="section-head reveal"><div><span class="eyebrow">Good to know</span><h2 class="h2">{{ questionsTitle }}</h2></div></div>
+    <div class="grid three">
+      {%- for i in questions %}
+      <div class="card reveal{% if loop.index0 % 3 == 1 %} d1{% elif loop.index0 % 3 == 2 %} d2{% endif %}"><h3 class="h3">{{ i.q }}</h3><p>{{ i.a | safe }}</p></div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+
+{%- if platform_match %}{% set related = collections.projects | onPlatform(platform_match) %}{% else %}{% set related = collections.projects | withService(title) %}{% endif -%}
 {% if related.length %}
 <section class="section">
   <div class="wrap">
-    <div class="section-head reveal"><div><span class="eyebrow">In practice</span><h2 class="h2">{{ title }} in our projects.</h2></div><a class="link-arrow" href="/projects/">All projects</a></div>
+    <div class="section-head reveal"><div><span class="eyebrow">In practice</span><h2 class="h2">{{ enquiry or title }} in our projects.</h2></div><a class="link-arrow" href="/projects/">All projects</a></div>
     <div class="project-grid compact">
       {%- for p in related | head(4) %}
       {% include "partials/project-card.njk" %}

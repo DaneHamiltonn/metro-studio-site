@@ -13,14 +13,14 @@
 {%- set card = shareCards[page.url] %}
 {%- set cardProjects = [] %}
 {%- if card %}{% if card.useProjects %}{% set cardProjects = collections.projects %}{% endif %}
-{%- elif layout == "layouts/service.njk" %}{% set cardProjects = collections.projects | withService(title) %}{% endif %}
+{%- elif layout == "layouts/service.njk" %}{% if platform_match %}{% set cardProjects = collections.projects | onPlatform(platform_match) %}{% else %}{% set cardProjects = collections.projects | withService(title) %}{% endif %}{% endif %}
 {%- if isProject %}{% set project = { title: title, summary: summary, status: status, cover: cover, mobile: mobile, accent: accent } %}{% endif %}
 <title>{{ fullTitle }}</title>
 <meta name="description" content="{{ about }}">
 <link rel="canonical" href="{{ site.url }}{{ page.url }}">
 {% share { url: page.url, title: fullTitle, description: about, project: project, card: card, projects: cardProjects } %}
 {% if noindex %}<meta name="robots" content="noindex">{% else %}<meta name="robots" content="max-image-preview:large">
-{% facts { url: page.url, title: title, headline: headline, description: about, layout: layout, year: year_start, client: client, status: status, website: url } %}{% endif %}
+{% facts { url: page.url, title: title, headline: headline, description: about, layout: layout, year: year_start, client: client, status: status, website: url, parent: parent } %}{% endif %}
 {% if homepage and site.google_verification %}<meta name="google-site-verification" content="{{ site.google_verification }}">{% endif %}
 <meta name="theme-color" content="#fbfbfa" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">

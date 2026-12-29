@@ -1,7 +1,7 @@
 // Facts for search engines, in the schema.org format Google reads. Only things that are true and visible on the site.
 const LISTS = { projects: "Projects", apps: "Apps", services: "Services", about: "About" };
 
-export function factsTag(site, { url, title, headline, description, layout, year, client, status, website }) {
+export function factsTag(site, { url, title, headline, description, layout, year, client, status, website, parent }) {
   const here = site.url + url;
   const studio = { "@id": `${site.url}/#studio` };
   const graph = [];
@@ -34,6 +34,7 @@ export function factsTag(site, { url, title, headline, description, layout, year
   if (url !== "/") {
     const trail = [["Home", "/"]];
     if (LISTS[section] && url !== `/${section}/`) trail.push([LISTS[section], `/${section}/`]);
+    if (parent) trail.push([parent.name, parent.url]);
     trail.push([title, url]);
     graph.push({ "@type": "BreadcrumbList", itemListElement: trail.map(([name, to], i) => ({ "@type": "ListItem", position: i + 1, name, item: site.url + to })) });
   }

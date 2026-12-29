@@ -103,6 +103,10 @@ export default function (eleventyConfig) {
   eleventyConfig.addFilter("withService", (projects, name) =>
     (projects || []).filter((p) => (p.data.services || []).includes(name))
   );
+  // Projects built on a platform, such as "Webflow" (matches "Webflow E-commerce" too).
+  eleventyConfig.addFilter("onPlatform", (projects, name) =>
+    (projects || []).filter((p) => (p.data.platform || "").startsWith(name))
+  );
   eleventyConfig.addFilter("withStatus", (projects, s) => (projects || []).filter((p) => p.data.status === s));
   eleventyConfig.addFilter("without", (projects, url) => (projects || []).filter((p) => p.url !== url));
   eleventyConfig.addFilter("hostname", (u) => { try { return new URL(u).hostname.replace(/^www\./, ""); } catch { return u; } });
