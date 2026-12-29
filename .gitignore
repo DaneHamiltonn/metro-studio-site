@@ -8,3 +8,4 @@ _site/
 .env*
 .dev.vars*
 !.env.example
+private/
