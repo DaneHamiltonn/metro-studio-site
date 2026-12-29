@@ -30,7 +30,7 @@ highlights:
   - PowerPoint templates, banners and event artwork
   - Quick turnarounds, whenever they're needed
 gallery:
-  - image: /assets/img/projects/platformlogic-evolution.jpg
+  - image: /assets/img/projects/platformlogic-two-brands.jpg
     caption: Where it started, and what it became.
   - image: /assets/img/projects/platformlogic-sub-brands.jpg
     caption: PBI.Services, with a colour for each part of the business.
